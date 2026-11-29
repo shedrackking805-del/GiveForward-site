@@ -39,28 +39,27 @@ const seed = [
   }
 ];
 
-
 let campaigns =
   JSON.parse(
     localStorage.getItem("giveforward_campaigns") || "null"
   ) || seed;
 
 
-function save() {
+/* =========================
+   CAMPAIGNS
+========================= */
 
+function save() {
   localStorage.setItem(
     "giveforward_campaigns",
     JSON.stringify(campaigns)
   );
-
 }
 
 
 function fmt(number) {
-
   return "$" +
     Number(number).toLocaleString("en-US");
-
 }
 
 
@@ -73,7 +72,6 @@ function card(c) {
     );
 
   const image = c.image || "";
-
 
   return `
     <article class="card">
@@ -92,17 +90,14 @@ function card(c) {
             padding:18px;
           "
         >
-
           ${
             image
               ? ""
               : `<span>${c.category || "Fundraiser"}</span>`
           }
-
         </div>
 
       </a>
-
 
       <div class="card-body">
 
@@ -110,28 +105,20 @@ function card(c) {
           ${c.category || "Fundraiser"}
         </div>
 
-
         <h3>
-
           <a href="campaign.html?id=${encodeURIComponent(c.id)}">
             ${c.title}
           </a>
-
         </h3>
 
-
         <div class="bar">
-
           <i style="width:${percentage}%"></i>
-
         </div>
-
 
         <p>
           <b>${fmt(c.raised)}</b>
           raised of ${fmt(c.goal)}
         </p>
-
 
         <p class="muted-text">
           ${c.donors || 0} people have donated
@@ -141,7 +128,6 @@ function card(c) {
 
     </article>
   `;
-
 }
 
 
@@ -152,12 +138,10 @@ function render(list = campaigns) {
 
   if (!element) return;
 
-
   element.innerHTML =
     list.length
       ? list.map(card).join("")
       : "<p>No fundraisers found.</p>";
-
 }
 
 
@@ -167,13 +151,14 @@ function setText(id, text) {
     document.getElementById(id);
 
   if (element) {
-
     element.textContent = text;
-
   }
-
 }
 
+
+/* =========================
+   CAMPAIGN PAGE
+========================= */
 
 function loadCampaign(id) {
 
@@ -182,7 +167,6 @@ function loadCampaign(id) {
       c =>
         String(c.id) === String(id)
     );
-
 
   if (!campaign) {
 
@@ -197,38 +181,31 @@ function loadCampaign(id) {
     );
 
     return;
-
   }
-
 
   document.title =
     campaign.title +
     " — GiveForward";
-
 
   setText(
     "title",
     campaign.title
   );
 
-
   setText(
     "category",
     campaign.category
   );
-
 
   setText(
     "story",
     campaign.story
   );
 
-
   setText(
     "raised",
     fmt(campaign.raised)
   );
-
 
   setText(
     "goal",
@@ -236,13 +213,11 @@ function loadCampaign(id) {
     fmt(campaign.goal)
   );
 
-
   setText(
     "donors",
     (campaign.donors || 0) +
     " people have donated"
   );
-
 
   const percentage =
     Math.min(
@@ -252,18 +227,13 @@ function loadCampaign(id) {
         100
     );
 
-
   const progress =
     document.getElementById("progress");
 
-
   if (progress) {
-
     progress.style.width =
       percentage + "%";
-
   }
-
 
   if (campaign.image) {
 
@@ -271,7 +241,6 @@ function loadCampaign(id) {
       document.getElementById(
         "campaign-image"
       );
-
 
     if (image) {
 
@@ -285,13 +254,14 @@ function loadCampaign(id) {
         "center";
 
       image.textContent = "";
-
     }
-
   }
-
 }
 
+
+/* =========================
+   DONATION
+========================= */
 
 let selected = 25;
 
@@ -302,11 +272,8 @@ function openDonate() {
     document.getElementById("modal");
 
   if (modal) {
-
     modal.classList.add("open");
-
   }
-
 }
 
 
@@ -316,11 +283,8 @@ function closeDonate() {
     document.getElementById("modal");
 
   if (modal) {
-
     modal.classList.remove("open");
-
   }
-
 }
 
 
@@ -328,18 +292,12 @@ function pick(amount) {
 
   selected = amount;
 
-
   const custom =
     document.getElementById("custom");
 
-
   if (custom) {
-
-    custom.value =
-      amount;
-
+    custom.value = amount;
   }
-
 }
 
 
@@ -359,13 +317,12 @@ function share() {
       );
 
     });
-
 }
 
 
-/* ----------------------------------
-   LOGIN / ACCOUNT NAVIGATION
----------------------------------- */
+/* =========================
+   AUTHENTICATION
+========================= */
 
 async function updateAuthArea() {
 
@@ -374,39 +331,53 @@ async function updateAuthArea() {
 
   if (!authArea) return;
 
-
   try {
 
     const {
-      data,
+      data: {
+        session
+      },
       error
     } =
-      await supabase.auth.getUser();
+      await supabase.auth.getSession();
+
+    if (error) {
+      console.error(
+        "Session check failed:",
+        error
+      );
+      return;
+    }
 
 
-    if (error || !data.user) {
+    /* USER IS NOT LOGGED IN */
+
+    if (!session || !session.user) {
 
       authArea.innerHTML = `
+        <a href="account.html">
+          Sign in
+        </a>
+
         <a href="create.html" class="btn">
           Start a fundraiser
         </a>
       `;
 
       return;
-
     }
 
 
-    const user =
-      data.user;
+    /* USER IS LOGGED IN */
 
+    const user =
+      session.user;
 
     const email =
       user.email || "Account";
 
 
     authArea.innerHTML = `
-
       <a href="account.html" class="account-link">
         ${email}
       </a>
@@ -418,7 +389,6 @@ async function updateAuthArea() {
       >
         Sign out
       </button>
-
     `;
 
 
@@ -434,29 +404,35 @@ async function updateAuthArea() {
         "click",
         async () => {
 
+          signout.disabled = true;
+          signout.textContent = "Signing out...";
+
           const {
             error
           } =
             await supabase.auth.signOut();
 
-
           if (error) {
+
+            console.error(
+              "Sign out error:",
+              error
+            );
 
             alert(
               "Unable to sign out right now."
             );
 
+            signout.disabled = false;
+            signout.textContent = "Sign out";
+
             return;
-
           }
-
 
           window.location.href =
             "index.html";
-
         }
       );
-
     }
 
   } catch (error) {
@@ -467,13 +443,41 @@ async function updateAuthArea() {
     );
 
   }
-
 }
 
 
-/* ----------------------------------
+/* =========================
+   WATCH AUTH STATE
+========================= */
+
+function watchAuthState() {
+
+  if (
+    !window.supabase ||
+    !supabase.auth
+  ) {
+    return;
+  }
+
+
+  supabase.auth.onAuthStateChange(
+    async (event, session) => {
+
+      console.log(
+        "Auth event:",
+        event
+      );
+
+      await updateAuthArea();
+
+    }
+  );
+}
+
+
+/* =========================
    PAGE INITIALIZATION
----------------------------------- */
+========================= */
 
 document.addEventListener(
   "DOMContentLoaded",
@@ -482,12 +486,18 @@ document.addEventListener(
     render();
 
 
+    /* Check existing session */
     await updateAuthArea();
 
 
+    /* Keep navigation synchronized */
+    watchAuthState();
+
+
+    /* SEARCH */
+
     const search =
       document.getElementById("search");
-
 
     if (search) {
 
@@ -498,7 +508,6 @@ document.addEventListener(
           const query =
             search.value
               .toLowerCase();
-
 
           render(
             campaigns.filter(
@@ -517,13 +526,13 @@ document.addEventListener(
 
         }
       );
-
     }
 
 
+    /* CREATE CAMPAIGN */
+
     const form =
       document.getElementById("form");
-
 
     if (form) {
 
@@ -533,10 +542,8 @@ document.addEventListener(
 
           event.preventDefault();
 
-
           const data =
             new FormData(form);
-
 
           const campaign = {
 
@@ -565,14 +572,11 @@ document.addEventListener(
 
           };
 
-
           campaigns.unshift(
             campaign
           );
 
-
           save();
-
 
           window.location.href =
             "campaign.html?id=" +
@@ -582,20 +586,18 @@ document.addEventListener(
 
         }
       );
-
     }
 
+
+    /* CAMPAIGN ID */
 
     const id =
       new URLSearchParams(
         window.location.search
       ).get("id");
 
-
     if (id) {
-
       loadCampaign(id);
-
     }
 
   }
