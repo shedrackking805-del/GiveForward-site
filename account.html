@@ -97,7 +97,6 @@
 
       </div>
 
-
     </section>
 
 
@@ -140,8 +139,8 @@
           <input
             type="text"
             id="name"
-            placeholder="Your name"
             autocomplete="name"
+            placeholder="Your name"
           >
 
         </label>
@@ -212,25 +211,19 @@
 
 document.addEventListener(
   "DOMContentLoaded",
-  async function () {
-
+  function () {
 
     /*
-     * Make sure the shared Supabase client
-     * from supabase.js is available.
+     * Create the Supabase client directly.
+     * This avoids the undefined-client problem
+     * we are currently seeing.
      */
 
-    if (
-      typeof supabase === "undefined"
-    ) {
-
-      console.error(
-        "Supabase client is not available."
+    const client =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
       );
-
-      return;
-
-    }
 
 
     let mode = "login";
@@ -241,24 +234,20 @@ document.addEventListener(
         "loginTab"
       );
 
-
     const signupTab =
       document.getElementById(
         "signupTab"
       );
-
 
     const nameField =
       document.getElementById(
         "nameField"
       );
 
-
     const submitButton =
       document.getElementById(
         "submitButton"
       );
-
 
     const message =
       document.getElementById(
@@ -267,7 +256,7 @@ document.addEventListener(
 
 
     /*
-     * LOGIN TAB
+     * SIGN IN TAB
      */
 
     loginTab.addEventListener(
@@ -298,7 +287,7 @@ document.addEventListener(
 
 
     /*
-     * SIGNUP TAB
+     * CREATE ACCOUNT TAB
      */
 
     signupTab.addEventListener(
@@ -383,7 +372,7 @@ document.addEventListener(
                 data,
                 error
               } =
-                await supabase.auth.signUp({
+                await client.auth.signUp({
 
                   email:
                     email,
@@ -410,12 +399,6 @@ document.addEventListener(
                 throw error;
               }
 
-
-              /*
-               * Supabase may return a session
-               * immediately if email confirmation
-               * is disabled.
-               */
 
               if (
                 data &&
@@ -457,7 +440,7 @@ document.addEventListener(
               data,
               error
             } =
-              await supabase.auth.signInWithPassword({
+              await client.auth.signInWithPassword({
 
                 email:
                   email,
@@ -472,11 +455,6 @@ document.addEventListener(
               throw error;
             }
 
-
-            /*
-             * Confirm that a real session
-             * was created before redirecting.
-             */
 
             if (
               !data ||
@@ -496,8 +474,8 @@ document.addEventListener(
 
 
             /*
-             * Give Supabase a moment to persist
-             * the session before changing pages.
+             * Give Supabase time to persist
+             * the session before moving pages.
              */
 
             setTimeout(
@@ -520,7 +498,6 @@ document.addEventListener(
               error
             );
 
-
             message.textContent =
               error.message ||
               "Unable to complete authentication.";
@@ -538,26 +515,6 @@ document.addEventListener(
         }
       );
 
-
-    /*
-     * Listen for authentication changes.
-     */
-
-    supabase.auth.onAuthStateChange(
-      function (
-        event,
-        session
-      ) {
-
-        console.log(
-          "Account auth event:",
-          event
-        );
-
-      }
-    );
-
-
   }
 );
 
@@ -566,4 +523,4 @@ document.addEventListener(
 
 </body>
 
-          </html>
+  </html>
