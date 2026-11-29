@@ -1,36 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
   <title>Account - GiveForward</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 </head>
+
 
 <body>
 
+
 <header>
+
   <div class="container nav">
 
-    <a href="index.html" class="brand">
+    <a
+      href="index.html"
+      class="brand"
+    >
       <span>♥</span> GiveForward
     </a>
 
+
     <nav>
-      <a href="index.html">Home</a>
-      <a href="create.html">Start a fundraiser</a>
+
+      <a href="index.html">
+        Home
+      </a>
+
+      <a
+        href="create.html"
+        class="btn"
+      >
+        Start a fundraiser
+      </a>
+
     </nav>
 
   </div>
+
 </header>
+
 
 
 <main class="account-page">
 
   <div class="container account-grid">
+
 
     <section>
 
@@ -38,25 +69,37 @@
         Your GiveForward account
       </div>
 
+
       <h1>
         Manage your fundraisers in one place.
       </h1>
 
+
       <p class="muted-text">
-        Create an account to start fundraisers and keep track of your campaigns.
+        Create an account to start fundraisers and
+        keep track of your campaigns.
       </p>
+
 
       <div class="account-points">
 
-        <div>✓ Create and manage fundraisers</div>
+        <div>
+          ✓ Create and manage fundraisers
+        </div>
 
-        <div>✓ Track campaign progress</div>
+        <div>
+          ✓ Track campaign progress
+        </div>
 
-        <div>✓ Keep your fundraiser details organized</div>
+        <div>
+          ✓ Keep your fundraiser details organized
+        </div>
 
       </div>
 
+
     </section>
+
 
 
     <section class="form-card account-card">
@@ -66,32 +109,42 @@
         <button
           class="tab active"
           id="loginTab"
-          type="button">
+          type="button"
+        >
           Sign in
         </button>
+
 
         <button
           class="tab"
           id="signupTab"
-          type="button">
+          type="button"
+        >
           Create account
         </button>
 
       </div>
 
 
+
       <form id="authForm">
 
-        <label id="nameField" class="hidden">
+
+        <label
+          id="nameField"
+          class="hidden"
+        >
 
           Full name
 
           <input
             type="text"
             id="name"
-            placeholder="Your name">
+            placeholder="Your name"
+          >
 
         </label>
+
 
 
         <label>
@@ -102,9 +155,12 @@
             type="email"
             id="email"
             required
-            placeholder="you@example.com">
+            autocomplete="email"
+            placeholder="you@example.com"
+          >
 
         </label>
+
 
 
         <label>
@@ -116,22 +172,27 @@
             id="password"
             required
             minlength="6"
-            placeholder="At least 6 characters">
+            autocomplete="current-password"
+            placeholder="At least 6 characters"
+          >
 
         </label>
+
 
 
         <button
           class="btn large full"
           type="submit"
-          id="submitButton">
-
+          id="submitButton"
+        >
           Sign in
-
         </button>
 
 
-        <p id="message" class="tiny"></p>
+        <p
+          id="message"
+          class="tiny"
+        ></p>
 
       </form>
 
@@ -142,195 +203,402 @@
 </main>
 
 
+
+<!-- Supabase configuration -->
+
 <script src="supabase.js"></script>
+
 
 
 <script>
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+document.addEventListener(
+  "DOMContentLoaded",
+  async function () {
 
 
-let mode = "login";
+    /* Make sure the shared Supabase client exists */
+
+    if (
+      typeof supabase === "undefined"
+    ) {
+
+      console.error(
+        "Supabase client is not available."
+      );
+
+      return;
+
+    }
 
 
-const loginTab =
-  document.getElementById("loginTab");
+    /*
+      Explicitly keep the user's session
+      in browser storage.
+    */
 
-const signupTab =
-  document.getElementById("signupTab");
-
-const nameField =
-  document.getElementById("nameField");
-
-const submitButton =
-  document.getElementById("submitButton");
-
-const message =
-  document.getElementById("message");
-
-
-/* SIGN IN TAB */
-
-loginTab.addEventListener("click", function () {
-
-  mode = "login";
-
-  nameField.classList.add("hidden");
-
-  submitButton.textContent = "Sign in";
-
-  loginTab.classList.add("active");
-
-  signupTab.classList.remove("active");
-
-  message.textContent = "";
-
-});
-
-
-/* CREATE ACCOUNT TAB */
-
-signupTab.addEventListener("click", function () {
-
-  mode = "signup";
-
-  nameField.classList.remove("hidden");
-
-  submitButton.textContent = "Create account";
-
-  signupTab.classList.add("active");
-
-  loginTab.classList.remove("active");
-
-  message.textContent = "";
-
-});
-
-
-/* FORM SUBMISSION */
-
-document
-  .getElementById("authForm")
-  .addEventListener("submit", async function (event) {
-
-    event.preventDefault();
-
-
-    const email =
-      document
-        .getElementById("email")
-        .value
-        .trim();
-
-
-    const password =
-      document
-        .getElementById("password")
-        .value;
-
-
-    const name =
-      document
-        .getElementById("name")
-        .value
-        .trim();
-
-
-    submitButton.disabled = true;
-
-    message.textContent = "Please wait...";
-
+    await supabase.auth.setSession;
 
     try {
 
+      await supabase.auth.getSession();
 
-      /* CREATE ACCOUNT */
+    } catch (error) {
 
-      if (mode === "signup") {
+      console.error(
+        "Unable to read Supabase session:",
+        error
+      );
 
-        const { data, error } =
-          await client.auth.signUp({
+    }
 
-            email: email,
 
-            password: password,
 
-            options: {
+    let mode = "login";
 
-              data: {
-                full_name: name
-              },
 
-              emailRedirectTo:
-                "https://shedrackking805-del.github.io/GiveForward-site/"
+    const loginTab =
+      document.getElementById(
+        "loginTab"
+      );
+
+
+    const signupTab =
+      document.getElementById(
+        "signupTab"
+      );
+
+
+    const nameField =
+      document.getElementById(
+        "nameField"
+      );
+
+
+    const submitButton =
+      document.getElementById(
+        "submitButton"
+      );
+
+
+    const message =
+      document.getElementById(
+        "message"
+      );
+
+
+
+    /* =========================
+       LOGIN TAB
+    ========================= */
+
+    loginTab.addEventListener(
+      "click",
+      function () {
+
+        mode = "login";
+
+        nameField.classList.add(
+          "hidden"
+        );
+
+        submitButton.textContent =
+          "Sign in";
+
+        loginTab.classList.add(
+          "active"
+        );
+
+        signupTab.classList.remove(
+          "active"
+        );
+
+        message.textContent = "";
+
+      }
+    );
+
+
+
+    /* =========================
+       SIGNUP TAB
+    ========================= */
+
+    signupTab.addEventListener(
+      "click",
+      function () {
+
+        mode = "signup";
+
+        nameField.classList.remove(
+          "hidden"
+        );
+
+        submitButton.textContent =
+          "Create account";
+
+        signupTab.classList.add(
+          "active"
+        );
+
+        loginTab.classList.remove(
+          "active"
+        );
+
+        message.textContent = "";
+
+      }
+    );
+
+
+
+    /* =========================
+       FORM SUBMISSION
+    ========================= */
+
+    document
+      .getElementById("authForm")
+      .addEventListener(
+        "submit",
+        async function (event) {
+
+          event.preventDefault();
+
+
+          const email =
+            document
+              .getElementById(
+                "email"
+              )
+              .value
+              .trim();
+
+
+          const password =
+            document
+              .getElementById(
+                "password"
+              )
+              .value;
+
+
+          const name =
+            document
+              .getElementById(
+                "name"
+              )
+              .value
+              .trim();
+
+
+          submitButton.disabled =
+            true;
+
+          message.textContent =
+            "Please wait...";
+
+
+
+          try {
+
+
+            /* =========================
+               CREATE ACCOUNT
+            ========================= */
+
+            if (mode === "signup") {
+
+
+              const {
+                data,
+                error
+              } =
+                await supabase.auth.signUp({
+
+                  email:
+                    email,
+
+                  password:
+                    password,
+
+                  options: {
+
+                    data: {
+                      full_name:
+                        name
+                    },
+
+                    emailRedirectTo:
+                      "https://shedrackking805-del.github.io/GiveForward-site/"
+
+                  }
+
+                });
+
+
+              if (error) {
+                throw error;
+              }
+
+
+              /*
+                If email confirmation is enabled,
+                the user must confirm their email.
+              */
+
+              if (
+                data.session
+              ) {
+
+                message.textContent =
+                  "Account created successfully.";
+
+                setTimeout(
+                  function () {
+
+                    window.location.href =
+                      "dashboard.html";
+
+                  },
+                  800
+                );
+
+              } else {
+
+                message.textContent =
+                  "Account created. Check your email to confirm your account.";
+
+              }
+
+              return;
 
             }
 
-          });
 
 
-        if (error) {
-          throw error;
+            /* =========================
+               SIGN IN
+            ========================= */
+
+            const {
+              data,
+              error
+            } =
+              await supabase.auth.signInWithPassword({
+
+                email:
+                  email,
+
+                password:
+                  password
+
+              });
+
+
+            if (error) {
+              throw error;
+            }
+
+
+            /*
+              Make sure Supabase actually
+              returned a session.
+            */
+
+            if (
+              !data ||
+              !data.session
+            ) {
+
+              throw new Error(
+                "Sign in completed, but no active session was created."
+              );
+
+            }
+
+
+            message.textContent =
+              "Signed in successfully!";
+
+
+            /*
+              Send the user to the dashboard.
+            */
+
+            setTimeout(
+              function () {
+
+                window.location.href =
+                  "dashboard.html";
+
+              },
+              600
+            );
+
+          }
+
+
+          catch (error) {
+
+            console.error(
+              "Authentication error:",
+              error
+            );
+
+            message.textContent =
+              error.message ||
+              "Unable to complete authentication.";
+
+          }
+
+
+          finally {
+
+            submitButton.disabled =
+              false;
+
+          }
+
         }
+      );
 
 
-        message.textContent =
-          "Account created. Check your email to confirm your account.";
 
+    /* =========================
+       IF ALREADY SIGNED IN
+    ========================= */
+
+    const {
+      data: {
+        session
       }
+    } =
+      await supabase.auth.getSession();
 
 
-      /* SIGN IN */
+    if (
+      session &&
+      session.user
+    ) {
 
-      else {
+      /*
+        Don't force a redirect immediately.
+        The user can still use the account page.
+      */
 
-        const { data, error } =
-          await client.auth.signInWithPassword({
-
-            email: email,
-
-            password: password
-
-          });
-
-
-        if (error) {
-          throw error;
-        }
-
-
-        message.textContent =
-          "Signed in successfully!";
-
-
-        setTimeout(function () {
-
-          window.location.href =
-            "dashboard.html";
-
-        }, 800);
-
-      }
-
+      console.log(
+        "Active GiveForward session:",
+        session.user.email
+      );
 
     }
 
-    catch (error) {
+  }
 
-      message.textContent =
-        error.message;
-
-    }
-
-
-    submitButton.disabled = false;
-
-  });
+);
 
 </script>
+
 
 </body>
 </html>
