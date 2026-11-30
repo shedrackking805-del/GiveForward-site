@@ -1,1060 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1"
->
-
-<title>Fundraiser — GiveForward</title>
-
-<link
-  rel="stylesheet"
-  href="style.css"
->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="supabase.js"></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign Details — GiveFarward</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
-
 <body>
-
-
-<header>
-
-<div class="container nav">
-
-<a
-  href="index.html"
-  class="brand"
->
-<span>♥</span>
-GiveForward
-</a>
-
-
-<nav>
-
-<a href="index.html">
-Discover
-</a>
-
-<a href="create.html">
-Start a fundraiser
-</a>
-
-</nav>
-
-</div>
-
-</header>
-
-
-
-<main class="container">
-
-<div class="campaign-wrap">
-
-<div class="campaign-layout">
-
-
-<section class="campaign-main">
-
-
-<div
-id="campaign-image"
-class="campaign-image"
->
-GiveForward
-</div>
-
-
-<div
-id="category"
-class="kicker"
->
-Fundraiser
-</div>
-
-
-<h1 id="title">
-Loading fundraiser...
-</h1>
-
-
-<div class="story">
-
-<p id="story">
-Loading fundraiser story...
-</p>
-
-</div>
-
-
-<!-- DONATION SUCCESS MESSAGE -->
-
-<div
-id="donation-success"
-style="
-display:none;
-margin-top:30px;
-padding:24px;
-border-radius:16px;
-background:#f0fff5;
-border:1px solid #b9e8c8;
-"
->
-
-<h2>
-Thank you for donating! 💚
-</h2>
-
-<p>
-Every contribution, big or small, can help someone
-take the next step.
-</p>
-
-<p>
-Together, small acts of generosity can create
-meaningful change.
-</p>
-
-<p>
-Your support can turn someone's difficult moment
-into a hopeful one.
-</p>
-
-<p>
-<b>
-Give what you can. Share what matters.
-Help someone move forward.
-</b>
-</p>
-
-</div>
-
-
-</section>
-
-
-
-<aside class="donate-box">
-
-
-<div class="bar">
-
-<i
-id="progress"
-style="width:0%"
-></i>
-
-</div>
-
-
-<div class="raised">
-
-<b id="raised">
-$0
-</b>
-
-<span id="goal">
-raised of $0
-</span>
-
-</div>
-
-
-<p
-id="donors"
-class="muted-text"
->
-0 people have donated
-</p>
-
-
-<button
-type="button"
-class="btn full"
-onclick="openDonate()"
->
-Donate
-</button>
-
-
-<button
-type="button"
-class="outline full"
-onclick="share()"
->
-Share
-</button>
-
-
-<div class="note">
-
-Your donation will be securely
-processed through Flutterwave.
-
-</div>
-
-
-</aside>
-
-</div>
-
-</div>
-
-</main>
-
-
-
-<!-- DONATION MODAL -->
-
-<div
-id="modal"
-class="modal"
->
-
-<div class="modal-card">
-
-
-<button
-type="button"
-class="close"
-onclick="closeDonate()"
-aria-label="Close"
->
-×
-</button>
-
-
-<h2>
-Support this fundraiser
-</h2>
-
-
-<p>
-Choose how much you'd like to donate.
-</p>
-
-
-
-<div class="amounts">
-
-<button
-type="button"
-onclick="pick(10)"
->
-$10
-</button>
-
-
-<button
-type="button"
-onclick="pick(25)"
->
-$25
-</button>
-
-
-<button
-type="button"
-onclick="pick(50)"
->
-$50
-</button>
-
-
-<button
-type="button"
-onclick="pick(100)"
->
-$100
-</button>
-
-</div>
-
-
-
-<label for="custom">
-Donation amount
-</label>
-
-
-<input
-id="custom"
-type="number"
-min="1"
-step="0.01"
-value="25"
-placeholder="Enter amount"
->
-
-
-
-<label for="donorEmail">
-Email address
-</label>
-
-
-<input
-id="donorEmail"
-type="email"
-placeholder="you@example.com"
-autocomplete="email"
->
-
-
-
-<button
-id="paymentButton"
-type="button"
-class="btn full"
-onclick="checkout()"
->
-Continue to payment
-</button>
-
-
-<p class="tiny">
-You'll be redirected to Flutterwave
-to complete your donation.
-</p>
-
-
-</div>
-
-</div>
-
-
-
-<script src="app.js"></script>
-
-
-<script>
-
-/*
- * GiveForward Flutterwave payment
- * --------------------------------
- * Uses the explicit Supabase configuration
- * exposed by supabase.js.
- */
-
-
-function getCampaignId() {
-
-  return new URLSearchParams(
-    window.location.search
-  ).get("id");
-
-}
-
-
-/*
- * VERIFY PAYMENT AFTER FLUTTERWAVE
- * REDIRECT
- */
-
-async function verifyReturnedPayment() {
-
-  const params =
-    new URLSearchParams(
-      window.location.search
-    );
-
-
-  const status =
-    params.get("status");
-
-
-  const transactionId =
-    params.get("transaction_id");
-
-
-  const txRef =
-    params.get("tx_ref");
-
-
-  /*
-   * No Flutterwave return data.
-   */
-
-  if (
-    !transactionId &&
-    !txRef &&
-    !status
-  ) {
-
-    return;
-
-  }
-
-
-  /*
-   * Remove the payment modal if
-   * Flutterwave returned the user.
-   */
-
-  closeDonate();
-
-
-  /*
-   * Flutterwave did not report success.
-   */
-
-  if (
-    status &&
-    status.toLowerCase() !==
-      "successful"
-  ) {
-
-    alert(
-      "The payment was not completed successfully."
-    );
-
-    return;
-
-  }
-
-
-  if (!transactionId) {
-
-    alert(
-      "Payment returned, but the Flutterwave transaction ID was not provided."
-    );
-
-    return;
-
-  }
-
-
-  const campaignId =
-    getCampaignId();
-
-
-  if (!campaignId) {
-
-    alert(
-      "Campaign ID is missing from the payment return."
-    );
-
-    return;
-
-  }
-
-
-  const successBox =
-    document.getElementById(
-      "donation-success"
-    );
-
-
-  successBox.style.display =
-    "block";
-
-
-  successBox.innerHTML = `
-    <h2>
-      Verifying your donation...
-    </h2>
-
-    <p>
-      Please wait while GiveForward confirms
-      your payment.
-    </p>
-  `;
-
-
-  try {
-
-    const response =
-      await fetch(
-        window.GIVEFORWARD_SUPABASE_URL +
-        "/functions/v1/create-flutterwave-payment",
-        {
-
-          method:
-            "POST",
-
-          headers: {
-
-            "Content-Type":
-              "application/json",
-
-            "apikey":
-              window.GIVEFORWARD_SUPABASE_PUBLISHABLE_KEY
-
-          },
-
-          body:
-            JSON.stringify({
-
-              action:
-                "verify",
-
-              transaction_id:
-                transactionId,
-
-              tx_ref:
-                txRef || "",
-
-              campaign_id:
-                campaignId
-
-            })
-
-        }
-      );
-
-
-    const data =
-      await response.json();
-
-
-    console.log(
-      "GiveForward verification response:",
-      data
-    );
-
-
-    if (!response.ok) {
-
-      throw new Error(
-        data.error ||
-        data.message ||
-        "Payment verification failed."
-      );
-
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Give<span>Farward</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Explore</a>
+        <a href="create.html">Start a Campaign</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="account.html" class="btn btn-outline">Account</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container campaign-detail-page" id="campaign-container">
+    <div id="payment-banner" class="alert" style="display:none;"></div>
+
+    <div class="campaign-grid">
+      <section class="campaign-main">
+        <img id="campaign-image" src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80" alt="Campaign cover" class="campaign-hero-img" />
+        <span id="campaign-category" class="badge">Community</span>
+        <h1 id="campaign-title">Loading campaign...</h1>
+        <p class="campaign-organizer">Organized by <strong id="campaign-organizer">Verified Organizer</strong></p>
+        <div id="campaign-story" class="campaign-story">
+          <p>Loading campaign details...</p>
+        </div>
+
+        <div class="donors-section">
+          <h3>Recent Donations</h3>
+          <ul id="donors-list" class="donors-list">
+            <li>Be the first to support this campaign!</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="campaign-sidebar">
+        <div class="card donation-card">
+          <div class="progress-stats">
+            <h2 id="campaign-raised">₦0</h2>
+            <p>raised of <strong id="campaign-goal">₦0</strong> goal</p>
+          </div>
+          <div class="progress-bar">
+            <div id="campaign-progress" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <p class="donor-count"><strong id="campaign-donors-count">0</strong> donations</p>
+
+          <form id="donation-form" class="donation-form">
+            <div class="preset-amounts">
+              <button type="button" class="amount-btn" data-amount="2000">₦2,000</button>
+              <button type="button" class="amount-btn" data-amount="5000">₦5,000</button>
+              <button type="button" class="amount-btn" data-amount="10000">₦10,000</button>
+              <button type="button" class="amount-btn" data-amount="25000">₦25,000</button>
+            </div>
+
+            <label for="donationAmount">Amount (NGN)</label>
+            <input type="number" id="donationAmount" min="500" placeholder="Enter amount (₦)" required />
+
+            <label for="donorName">Your Name (optional)</label>
+            <input type="text" id="donorName" placeholder="Anonymous" />
+
+            <label for="donorEmail">Email Address</label>
+            <input type="email" id="donorEmail" placeholder="you@example.com" required />
+
+            <label for="donorMessage">Words of Support (optional)</label>
+            <textarea id="donorMessage" rows="2" placeholder="Leave an encouraging note..."></textarea>
+
+            <button type="submit" id="donate-submit-btn" class="btn btn-primary btn-block">Donate Now</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 GiveFarward. Built to empower communities across Nigeria.</p>
+    </div>
+  </footer>
+
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const FALLBACK_CAMPAIGNS = {
+      "1": {
+        id: "1",
+        title: "Clean Water Borehole for Ikorodu Community",
+        category: "Community",
+        organizer: "Amina Yusuf",
+        goal: 1500000,
+        raised: 980000,
+        donors_count: 64,
+        image_url: "https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?auto=format&fit=crop&w=900&q=80",
+        description: "Help us drill and install a solar-powered clean water borehole serving over 1,200 residents in Ikorodu."
+      },
+      "2": {
+        id: "2",
+        title: "Emergency Heart Surgery for Little Chinedu",
+        category: "Medical",
+        organizer: "Ngozi Okafor",
+        goal: 3000000,
+        raised: 2150000,
+        donors_count: 142,
+        image_url: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80",
+        description: "Support 6-year-old Chinedu's urgent corrective heart procedure and post-operative recovery."
+      },
+      "3": {
+        id: "3",
+        title: "Tech Laptops & Coding Bootcamp for Secondary Students",
+        category: "Education",
+        organizer: "Tunde Adeyemi",
+        goal: 2000000,
+        raised: 1240000,
+        donors_count: 89,
+        image_url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+        description: "Equipping 40 public secondary school students with refurbished laptops and 12 weeks of web development training."
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const campaignId = urlParams.get("id") || "1";
+    let currentCampaign = null;
+
+    function formatNaira(amount) {
+      return "₦" + Number(amount || 0).toLocaleString("en-NG");
     }
 
-
-    if (!data.success) {
-
-      throw new Error(
-        "GiveForward could not confirm this donation."
-      );
-
+    function renderCampaign(c) {
+      currentCampaign = c;
+      document.title = `${c.title} — GiveFarward`;
+      document.getElementById("campaign-title").textContent = c.title;
+      document.getElementById("campaign-category").textContent = c.category || "General";
+      document.getElementById("campaign-organizer").textContent = c.organizer || "GiveFarward Organizer";
+      document.getElementById("campaign-story").innerHTML = `<p>${(c.description || "").replace(/\n/g, "</p><p>")}</p>`;
+      if (c.image_url) {
+        document.getElementById("campaign-image").src = c.image_url;
+      }
+      const raised = Number(c.raised || 0);
+      const goal = Number(c.goal || 1);
+      const pct = Math.min(100, Math.round((raised / goal) * 100));
+      document.getElementById("campaign-raised").textContent = formatNaira(raised);
+      document.getElementById("campaign-goal").textContent = formatNaira(goal);
+      document.getElementById("campaign-progress").style.width = pct + "%";
+      document.getElementById("campaign-donors-count").textContent = c.donors_count || 0;
     }
 
+    async function loadCampaign() {
+      try {
+        if (window.supabaseClient) {
+          const { data, error } = await window.supabaseClient
+            .from("campaigns")
+            .select("*")
+            .eq("id", campaignId)
+            .single();
 
-    /*
-     * Payment has now been verified
-     * and recorded server-side.
-     */
-
-    successBox.innerHTML = `
-
-      <h2>
-        Thank you for donating! 💚
-      </h2>
-
-      <p>
-        Every contribution, big or small, can help someone take the next step.
-      </p>
-
-      <p>
-        Together, small acts of generosity can create meaningful change.
-      </p>
-
-      <p>
-        Your support can turn someone's difficult moment into a hopeful one.
-      </p>
-
-      <p>
-        <b>
-          Give what you can. Share what matters.
-          Help someone move forward.
-        </b>
-      </p>
-
-      <p class="tiny">
-        Your donation of
-        <b>
-          $${Number(data.amount || 0).toFixed(2)}
-        </b>
-        has been verified.
-      </p>
-
-    `;
-
-
-    /*
-     * Update the displayed campaign
-     * totals immediately.
-     */
-
-    updateLocalCampaignTotals(
-      Number(data.amount || 0),
-      campaignId
-    );
-
-
-    /*
-     * Remove Flutterwave parameters
-     * from the browser URL while
-     * preserving the campaign ID.
-     */
-
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname +
-      "?id=" +
-      encodeURIComponent(
-        campaignId
-      )
-    );
-
-
-  }
-
-  catch (error) {
-
-    console.error(
-      "GiveForward verification error:",
-      error
-    );
-
-
-    successBox.innerHTML = `
-
-      <h2>
-        Payment received
-      </h2>
-
-      <p>
-        We couldn't complete the verification
-        automatically.
-      </p>
-
-      <p class="tiny">
-        Please don't make another payment yet.
-        Your transaction reference is:
-        <b>${txRef || transactionId}</b>
-      </p>
-
-    `;
-
-  }
-
-}
-
-
-
-/*
- * UPDATE LOCAL CAMPAIGN TOTALS
- */
-
-function updateLocalCampaignTotals(
-  amount,
-  campaignId
-) {
-
-  try {
-
-    const campaigns =
-      JSON.parse(
-        localStorage.getItem(
-          "giveforward_campaigns"
-        ) || "[]"
-      );
-
-
-    const campaign =
-      campaigns.find(
-        function (item) {
-
-          return String(
-            item.id
-          ) === String(
-            campaignId
-          );
-
-        }
-      );
-
-
-    if (!campaign) {
-
-      return;
-
-    }
-
-
-    campaign.raised =
-      Number(
-        campaign.raised || 0
-      ) +
-      amount;
-
-
-    campaign.donors =
-      Number(
-        campaign.donors || 0
-      ) +
-      1;
-
-
-    localStorage.setItem(
-      "giveforward_campaigns",
-      JSON.stringify(
-        campaigns
-      )
-    );
-
-
-    const raisedElement =
-      document.getElementById(
-        "raised"
-      );
-
-
-    const donorsElement =
-      document.getElementById(
-        "donors"
-      );
-
-
-    if (raisedElement) {
-
-      raisedElement.textContent =
-        "$" +
-        Number(
-          campaign.raised
-        ).toLocaleString(
-          "en-US",
-          {
-            minimumFractionDigits:
-              0,
-            maximumFractionDigits:
-              2
+          if (!error && data) {
+            renderCampaign(data);
+            loadRecentDonations(campaignId);
+            return;
           }
-        );
-
-    }
-
-
-    if (donorsElement) {
-
-      donorsElement.textContent =
-        campaign.donors +
-        (
-          campaign.donors === 1
-            ? " person has donated"
-            : " people have donated"
-        );
-
-    }
-
-
-    const goal =
-      Number(
-        campaign.goal || 0
-      );
-
-
-    const percentage =
-      goal > 0
-        ? Math.min(
-            100,
-            (
-              campaign.raised /
-              goal
-            ) *
-            100
-          )
-        : 0;
-
-
-    const progress =
-      document.getElementById(
-        "progress"
-      );
-
-
-    if (progress) {
-
-      progress.style.width =
-        percentage +
-        "%";
-
-    }
-
-  }
-
-  catch (error) {
-
-    console.error(
-      "Unable to update campaign totals:",
-      error
-    );
-
-  }
-
-}
-
-
-
-/*
- * CREATE FLUTTERWAVE PAYMENT
- */
-
-async function checkout() {
-
-  const button =
-    document.getElementById(
-      "paymentButton"
-    );
-
-
-  const amount =
-    Number(
-      document.getElementById(
-        "custom"
-      ).value
-    );
-
-
-  const email =
-    document.getElementById(
-      "donorEmail"
-    ).value
-    .trim();
-
-
-  const campaignId =
-    getCampaignId();
-
-
-  if (
-    !amount ||
-    amount <= 0
-  ) {
-
-    alert(
-      "Please enter a valid donation amount."
-    );
-
-    return;
-
-  }
-
-
-  if (!email) {
-
-    alert(
-      "Please enter your email address."
-    );
-
-    return;
-
-  }
-
-
-  if (!email.includes("@")) {
-
-    alert(
-      "Please enter a valid email address."
-    );
-
-    return;
-
-  }
-
-
-  if (!campaignId) {
-
-    alert(
-      "Campaign ID is missing."
-    );
-
-    return;
-
-  }
-
-
-  const txRef =
-    "GF-" +
-    Date.now();
-
-
-  /*
-   * Flutterwave returns the transaction
-   * information to this URL.
-   */
-
-  const redirectUrl =
-    window.location.origin +
-    window.location.pathname +
-    "?id=" +
-    encodeURIComponent(
-      campaignId
-    );
-
-
-  button.disabled =
-    true;
-
-
-  button.textContent =
-    "Connecting to payment...";
-
-
-  try {
-
-    const response =
-      await fetch(
-        window.GIVEFORWARD_SUPABASE_URL +
-        "/functions/v1/create-flutterwave-payment",
-        {
-
-          method:
-            "POST",
-
-          headers: {
-
-            "Content-Type":
-              "application/json",
-
-            "apikey":
-              window.GIVEFORWARD_SUPABASE_PUBLISHABLE_KEY
-
-          },
-
-          body:
-            JSON.stringify({
-
-              amount,
-
-              currency:
-                "USD",
-
-              email,
-
-              name:
-                "GiveForward Donor",
-
-              tx_ref:
-                txRef,
-
-              campaign_id:
-                campaignId,
-
-              redirect_url:
-                redirectUrl
-
-            })
-
         }
-      );
+      } catch (err) {
+        console.warn("Falling back to sample campaign:", err);
+      }
 
-
-    let data;
-
-
-    try {
-
-      data =
-        await response.json();
-
+      if (FALLBACK_CAMPAIGNS[campaignId]) {
+        renderCampaign(FALLBACK_CAMPAIGNS[campaignId]);
+      } else {
+        document.getElementById("campaign-container").innerHTML = `
+          <div class="card" style="text-align:center; padding:3rem;">
+            <h2>Campaign not found</h2>
+            <p>This campaign may have ended or the link is invalid.</p>
+            <a href="index.html" class="btn btn-primary">Explore Active Campaigns</a>
+          </div>`;
+      }
     }
 
-    catch {
+    async function loadRecentDonations(id) {
+      if (!window.supabaseClient) return;
+      const { data, error } = await window.supabaseClient
+        .from("donations")
+        .select("donor_name, amount, message, created_at")
+        .eq("campaign_id", id)
+        .order("created_at", { ascending: false })
+        .limit(10);
 
-      throw new Error(
-        "The payment server returned an invalid response."
-      );
-
+      if (!error && data && data.length > 0) {
+        const list = document.getElementById("donors-list");
+        list.innerHTML = data.map(d => `
+          <li>
+            <strong>${d.donor_name || "Anonymous"}</strong> donated <strong>${formatNaira(d.amount)}</strong>
+            ${d.message ? `<p class="donor-note">"${d.message}"</p>` : ""}
+          </li>
+        `).join("");
+      }
     }
 
+    async function handlePaymentReturn() {
+      const status = urlParams.get("status");
+      const txRef = urlParams.get("tx_ref");
+      const transactionId = urlParams.get("transaction_id");
 
-    console.log(
-      "GiveForward payment response:",
-      data
-    );
+      if (!status || !txRef) return;
 
+      const banner = document.getElementById("payment-banner");
+      banner.style.display = "block";
 
-    if (!response.ok) {
+      // Clean URL immediately so page refresh cannot trigger duplicate processing
+      const cleanUrl = `${window.location.pathname}?id=${encodeURIComponent(campaignId)}`;
+      window.history.replaceState({}, document.title, cleanUrl);
 
-      throw new Error(
-        data.error ||
-        data.message ||
-        "Payment server returned an error."
-      );
+      if (status !== "successful" && status !== "completed") {
+        banner.className = "alert alert-error";
+        banner.textContent = "Payment was cancelled or did not complete. No funds were charged.";
+        return;
+      }
 
+      banner.className = "alert alert-info";
+      banner.textContent = "Verifying your payment securely...";
+
+      try {
+        const { data, error } = await window.supabaseClient.functions.invoke("verify-flutterwave-payment", {
+          body: { tx_ref: txRef, transaction_id: transactionId, campaign_id: campaignId }
+        });
+
+        if (error || !data?.verified) {
+          throw new Error(data?.error || error?.message || "Could not verify payment");
+        }
+
+        banner.className = "alert alert-success";
+        banner.textContent = "Thank you! Your donation has been verified and recorded.";
+        await loadCampaign();
+      } catch (err) {
+        banner.className = "alert alert-error";
+        banner.textContent = "Payment verification pending: " + err.message;
+      }
     }
 
+    document.querySelectorAll(".amount-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("donationAmount").value = btn.dataset.amount;
+      });
+    });
 
-    if (!data.payment_link) {
+    document.getElementById("donation-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const amount = Number(document.getElementById("donationAmount").value);
+      const donorName = document.getElementById("donorName").value.trim() || "Anonymous";
+      const donorEmail = document.getElementById("donorEmail").value.trim();
+      const donorMessage = document.getElementById("donorMessage").value.trim();
+      const submitBtn = document.getElementById("donate-submit-btn");
 
-      throw new Error(
-        "Flutterwave payment link was not returned."
-      );
+      if (!amount || amount < 500) {
+        alert("Minimum donation amount is ₦500.");
+        return;
+      }
 
-    }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Connecting to Flutterwave...";
 
+      try {
+        const redirectUrl = `${window.location.origin}${window.location.pathname}?id=${encodeURIComponent(campaignId)}`;
+        const { data, error } = await window.supabaseClient.functions.invoke("create-flutterwave-payment", {
+          body: {
+            campaign_id: campaignId,
+            campaign_title: currentCampaign ? currentCampaign.title : "GiveFarward Campaign",
+            amount,
+            donor_name: donorName,
+            donor_email: donorEmail,
+            message: donorMessage,
+            redirect_url: redirectUrl
+          }
+        });
 
-    button.textContent =
-      "Opening Flutterwave...";
+        if (error || !data?.payment_link) {
+          throw new Error(data?.error || error?.message || "Unable to initialize Flutterwave checkout.");
+        }
 
+        window.location.href = data.payment_link;
+      } catch (err) {
+        alert("Payment error: " + err.message);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Donate Now";
+      }
+    });
 
-    window.location.href =
-      data.payment_link;
-
-  }
-
-
-  catch (error) {
-
-    console.error(
-      "GiveForward payment error:",
-      error
-    );
-
-
-    alert(
-      "Payment connection failed: " +
-      error.message
-    );
-
-
-    button.disabled =
-      false;
-
-
-    button.textContent =
-      "Continue to payment";
-
-  }
-
-}
-
-
-
-/*
- * Check for a Flutterwave return
- * when the page opens.
- */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  function () {
-
-    verifyReturnedPayment();
-
-  }
-);
-
-</script>
-
-
+    (async () => {
+      await loadCampaign();
+      await handlePaymentReturn();
+    })();
+  </script>
 </body>
-
-  </html>
+                                                                </html>
+                           
