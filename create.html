@@ -1,146 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Start a fundraiser — GiveForward</title>
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Start a fundraiser — GiveForward</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 
 <body>
 
-
 <header>
-
   <div class="container nav">
-
-    <a
-      href="index.html"
-      class="brand"
-    >
-      <span>♥</span> GiveForward
-    </a>
-
+    <a href="index.html" class="brand"><span>♥</span> GiveForward</a>
 
     <nav>
-
-      <a href="index.html">
-        Home
-      </a>
-
-      <a href="account.html">
-        Account
-      </a>
-
+      <a href="index.html">Home</a>
+      <a href="account.html">Account</a>
     </nav>
-
   </div>
-
 </header>
 
-
-
 <main class="create">
-
   <div class="container narrow">
 
-    <div class="kicker">
-      Start fundraising
-    </div>
+    <div class="kicker">Start fundraising</div>
 
-
-    <h1>
-      Create your fundraiser
-    </h1>
-
+    <h1>Create your fundraiser</h1>
 
     <p class="muted-text">
-      Give people a clear reason to care and make your
+      Give people a clear reason to care, explain your story and make your
       goal easy to understand.
     </p>
 
-
-    <div
-      id="authMessage"
-      class="tiny"
-      style="margin-top:20px;"
-    >
+    <div id="authMessage" class="tiny" style="margin-top:20px;">
       Checking your account...
     </div>
 
-
-    <form
-      id="form"
-      class="form-card"
-      style="display:none;"
-    >
-
+    <form id="form" class="form-card" style="display:none;">
 
       <label>
-
         Fundraiser title
-
         <input
           name="title"
           required
           placeholder="e.g. Help with medical expenses"
         >
-
       </label>
 
-
-
       <label>
-
         Category
-
         <select name="category">
-
-          <option>
-            Medical
-          </option>
-
-          <option>
-            Education
-          </option>
-
-          <option>
-            Emergency
-          </option>
-
-          <option>
-            Community
-          </option>
-
-          <option>
-            Other
-          </option>
-
+          <option>Medical</option>
+          <option>Education</option>
+          <option>Emergency</option>
+          <option>Community</option>
+          <option>Other</option>
         </select>
-
       </label>
 
-
-
       <label>
-
         Fundraising goal
-
         <input
           name="goal"
           type="number"
@@ -148,158 +68,80 @@
           required
           placeholder="10000"
         >
-
       </label>
 
-
-
       <label>
-
         Your story
-
         <textarea
           name="story"
           rows="8"
           required
           placeholder="Tell your story..."
         ></textarea>
-
       </label>
 
-
-
       <label>
-
         Cover image URL
-
         <input
           name="image"
           placeholder="Optional image URL"
         >
-
       </label>
 
-
-
-      <button
-        class="btn large"
-        type="submit"
-      >
+      <button class="btn large" type="submit">
         Create fundraiser
       </button>
 
-
     </form>
-
   </div>
-
 </main>
 
-
-
 <script src="supabase.js"></script>
-
 <script src="app.js"></script>
 
-
 <script>
+document.addEventListener("DOMContentLoaded", async function () {
 
-document.addEventListener(
-  "DOMContentLoaded",
-  async function () {
+  const authMessage = document.getElementById("authMessage");
+  const form = document.getElementById("form");
 
-    const authMessage =
-      document.getElementById(
-        "authMessage"
-      );
+  try {
 
-    const form =
-      document.getElementById(
-        "form"
-      );
+    const {
+      data: { session },
+      error
+    } = await supabase.auth.getSession();
 
-
-    /*
-     * Check the existing Supabase session.
-     */
-
-    try {
-
-      const {
-        data: {
-          session
-        },
-        error
-      } =
-        await supabase.auth.getSession();
-
-
-      if (error) {
-
-        console.error(
-          "Session check failed:",
-          error
-        );
-
-        authMessage.textContent =
-          "Unable to verify your account.";
-
-        return;
-
-      }
-
-
-      /*
-       * User is not signed in.
-       */
-
-      if (
-        !session ||
-        !session.user
-      ) {
-
-        authMessage.innerHTML = `
-          You need to <a href="account.html" style="color:#159447;font-weight:750;">
-          sign in</a> before creating a fundraiser.
-        `;
-
-        return;
-
-      }
-
-
-      /*
-       * User is signed in.
-       */
-
-      authMessage.textContent =
-        "You're signed in and ready to create your fundraiser.";
-
-      form.style.display =
-        "block";
-
-
-    }
-
-    catch (error) {
-
-      console.error(
-        "Authentication check error:",
-        error
-      );
-
+    if (error) {
+      console.error("Session check failed:", error);
       authMessage.textContent =
         "Unable to verify your account.";
-
+      return;
     }
 
+    if (!session || !session.user) {
+      authMessage.innerHTML = `
+        You need to
+        <a href="account.html" style="color:#159447;font-weight:750;">
+          sign in
+        </a>
+        before creating a fundraiser.
+      `;
+      return;
+    }
+
+    authMessage.textContent =
+      "You're signed in and ready to create your fundraiser.";
+
+    form.style.display = "block";
+
+  } catch (error) {
+    console.error("Authentication check error:", error);
+    authMessage.textContent =
+      "Unable to verify your account.";
   }
-
-);
-
+});
 </script>
 
-
 </body>
-
-  </html>
+</html>
