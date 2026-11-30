@@ -1,213 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Account - GiveForward</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account — GiveFarward</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Give<span>Farward</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Explore</a>
+        <a href="create.html">Start a Campaign</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="account.html" class="btn btn-outline active">Account</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="container nav">
-    <a href="index.html" class="brand"><span>♥</span> GiveForward</a>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="create.html" class="btn">Start a fundraiser</a>
-    </nav>
-  </div>
-</header>
-
-<main class="account-page">
-  <div class="container account-grid">
-
-    <section>
-      <div class="kicker">Your GiveForward account</div>
-
-      <h1>Manage your fundraisers in one place.</h1>
-
-      <p class="muted-text">
-        Create an account to start fundraisers, keep track of your campaigns
-        and return to your GiveForward profile whenever you need it.
-      </p>
-
-      <div class="account-points">
-        <div>✓ Create and manage fundraisers</div>
-        <div>✓ Track campaign progress</div>
-        <div>✓ Keep your fundraiser details organized</div>
-        <div>✓ Make and receive support through secure payment processing</div>
+  <main class="container auth-page">
+    <div id="signed-in-box" class="card auth-card" style="display:none; text-align:center;">
+      <h2>Signed in to GiveFarward</h2>
+      <p id="signed-in-email"></p>
+      <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:1rem;">
+        <a href="dashboard.html" class="btn btn-primary">Go to Dashboard</a>
+        <button id="sign-out-btn" class="btn btn-outline">Sign Out</button>
       </div>
-    </section>
+    </div>
 
-    <section class="form-card account-card">
-
-      <div class="tabs">
-        <button class="tab active" id="loginTab" type="button">Sign in</button>
-        <button class="tab" id="signupTab" type="button">Create account</button>
+    <div id="auth-box" class="card auth-card">
+      <div class="auth-tabs">
+        <button type="button" id="tab-signin" class="tab-btn active">Sign In</button>
+        <button type="button" id="tab-signup" class="tab-btn">Create Account</button>
       </div>
 
-      <form id="authForm">
+      <form id="signin-form">
+        <label for="signin-email">Email</label>
+        <input type="email" id="signin-email" required />
 
-        <label id="nameField" class="hidden">
-          Full name
-          <input
-            type="text"
-            id="name"
-            autocomplete="name"
-            placeholder="Your name"
-          >
-        </label>
+        <label for="signin-password">Password</label>
+        <input type="password" id="signin-password" required />
 
-        <label>
-          Email address
-          <input
-            type="email"
-            id="email"
-            required
-            autocomplete="email"
-            placeholder="you@example.com"
-          >
-        </label>
-
-        <label>
-          Password
-          <input
-            type="password"
-            id="password"
-            required
-            minlength="6"
-            autocomplete="current-password"
-            placeholder="At least 6 characters"
-          >
-        </label>
-
-        <button class="btn large full" type="submit" id="submitButton">
-          Sign in
-        </button>
-
-        <p id="message" class="tiny"></p>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        <p style="margin-top:0.75rem; text-align:right;">
+          <a href="#" id="forgot-password-link">Forgot password?</a>
+        </p>
       </form>
 
-    </section>
-  </div>
-</main>
+      <form id="signup-form" style="display:none;">
+        <label for="signup-name">Full Name</label>
+        <input type="text" id="signup-name" required />
 
-<script src="supabase.js"></script>
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" required />
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
+        <label for="signup-password">Password (min 6 characters)</label>
+        <input type="password" id="signup-password" minlength="6" required />
 
-  let mode = "login";
+        <button type="submit" class="btn btn-primary btn-block">Create GiveFarward Account</button>
+      </form>
 
-  const loginTab = document.getElementById("loginTab");
-  const signupTab = document.getElementById("signupTab");
-  const nameField = document.getElementById("nameField");
-  const submitButton = document.getElementById("submitButton");
-  const message = document.getElementById("message");
+      <p id="auth-message" style="margin-top:1rem;"></p>
+    </div>
+  </main>
 
-  loginTab.addEventListener("click", function () {
-    mode = "login";
-    nameField.classList.add("hidden");
-    submitButton.textContent = "Sign in";
-    loginTab.classList.add("active");
-    signupTab.classList.remove("active");
-    message.textContent = "";
-  });
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 GiveFarward. Built to empower communities across Nigeria.</p>
+    </div>
+  </footer>
 
-  signupTab.addEventListener("click", function () {
-    mode = "signup";
-    nameField.classList.remove("hidden");
-    submitButton.textContent = "Create account";
-    signupTab.classList.add("active");
-    loginTab.classList.remove("active");
-    message.textContent = "";
-  });
+  <script src="supabase.js"></script>
+  <script>
+    const msgEl = document.getElementById("auth-message");
+    const signinForm = document.getElementById("signin-form");
+    const signupForm = document.getElementById("signup-form");
+    const tabSignin = document.getElementById("tab-signin");
+    const tabSignup = document.getElementById("tab-signup");
 
-  document.getElementById("authForm").addEventListener("submit", async function (event) {
-    event.preventDefault();
+    tabSignin.addEventListener("click", () => {
+      tabSignin.classList.add("active");
+      tabSignup.classList.remove("active");
+      signinForm.style.display = "block";
+      signupForm.style.display = "none";
+      msgEl.textContent = "";
+    });
 
-    const email =
-      document.getElementById("email").value.trim();
+    tabSignup.addEventListener("click", () => {
+      tabSignup.classList.add("active");
+      tabSignin.classList.remove("active");
+      signupForm.style.display = "block";
+      signinForm.style.display = "none";
+      msgEl.textContent = "";
+    });
 
-    const password =
-      document.getElementById("password").value;
+    async function checkSession() {
+      if (!window.supabaseClient) return;
+      const { data } = await window.supabaseClient.auth.getUser();
+      if (data?.user) {
+        document.getElementById("auth-box").style.display = "none";
+        document.getElementById("signed-in-box").style.display = "block";
+        document.getElementById("signed-in-email").textContent = data.user.email;
+      }
+    }
 
-    const name =
-      document.getElementById("name").value.trim();
+    signinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      const password = document.getElementById("signin-password").value;
 
-    submitButton.disabled = true;
-    message.textContent = "Please wait...";
+      const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = error.message;
+      } else {
+        window.location.href = "dashboard.html";
+      }
+    });
 
-    try {
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim();
+      const password = document.getElementById("signup-password").value;
 
-      if (mode === "signup") {
+      const { error } = await window.supabaseClient.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName } }
+      });
 
-        const { data, error } =
-          await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              data: {
-                full_name: name
-              },
-              emailRedirectTo:
-                "https://shedrackking805-del.github.io/GiveForward-site/"
-            }
-          });
+      if (error) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = error.message;
+      } else {
+        msgEl.style.color = "#15803d";
+        msgEl.textContent = "Account created! Check your email to confirm your address, or sign in now.";
+      }
+    });
 
-        if (error) throw error;
-
-        if (data && data.session) {
-          message.textContent = "Account created successfully!";
-
-          setTimeout(() => {
-            window.location.href = "dashboard.html";
-          }, 700);
-        } else {
-          message.textContent =
-            "Account created. Check your email to confirm your account.";
-        }
-
+    document.getElementById("forgot-password-link").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("signin-email").value.trim();
+      if (!email) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = "Enter your email address above first, then click Forgot password.";
         return;
       }
-
-      const { data, error } =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
-
-      if (error) throw error;
-
-      if (!data || !data.session || !data.session.user) {
-        throw new Error(
-          "Sign in completed, but no active session was created."
-        );
+      const { error } = await window.supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.href
+      });
+      if (error) {
+        msgEl.style.color = "#b91c1c";
+        msgEl.textContent = error.message;
+      } else {
+        msgEl.style.color = "#15803d";
+        msgEl.textContent = "Password reset link sent to " + email;
       }
+    });
 
-      message.textContent = "Signed in successfully!";
+    document.getElementById("sign-out-btn").addEventListener("click", async () => {
+      await window.supabaseClient.auth.signOut();
+      window.location.reload();
+    });
 
-      setTimeout(() => {
-        window.location.href = "dashboard.html";
-      }, 700);
-
-    } catch (error) {
-      console.error("Authentication error:", error);
-
-      message.textContent =
-        error.message ||
-        "Unable to complete authentication.";
-
-    } finally {
-      submitButton.disabled = false;
-    }
-  });
-});
-</script>
-
+    document.addEventListener("DOMContentLoaded", checkSession);
+  </script>
 </body>
-            </html>
-            
+  </html>
+  
