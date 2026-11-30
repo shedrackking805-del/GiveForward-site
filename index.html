@@ -1,318 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GiveForward — Fundraising for what matters</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiveFarward — Crowdfunding for Nigeria &amp; Beyond</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Give<span>Farward</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Explore</a>
+        <a href="create.html">Start a Campaign</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="account.html" class="btn btn-outline">Account</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="container nav">
-
-    <a href="index.html" class="brand">
-      <span>♥</span> GiveForward
-    </a>
-
-    <nav>
-      <a href="#discover">Discover</a>
-      <a href="#how">How it works</a>
-
-      <span id="auth-area">
-        <a href="account.html">Sign in</a>
-        <a href="create.html" class="btn">Start a fundraiser</a>
-      </span>
-    </nav>
-
-  </div>
-</header>
-
-<!-- PROFILE SIDEBAR -->
-<div id="sidebar-overlay" class="sidebar-overlay"></div>
-
-<aside id="profile-sidebar" class="profile-sidebar" aria-hidden="true">
-
-  <button id="close-sidebar" class="sidebar-close" type="button" aria-label="Close profile menu">×</button>
-
-  <div class="profile-header">
-    <div class="profile-avatar">👤</div>
-    <h2 id="sidebar-name">Your Account</h2>
-    <p id="sidebar-email">Loading...</p>
-  </div>
-
-  <div class="sidebar-divider"></div>
-
-  <nav class="sidebar-menu">
-    <a href="dashboard.html"><span>🏠</span>Dashboard</a>
-    <a href="dashboard.html#fundraisers"><span>📋</span>My Fundraisers</a>
-    <a href="create.html"><span>➕</span>Start a fundraiser</a>
-    <a href="dashboard.html#funds"><span>💰</span>Funds Raised</a>
-    <a href="dashboard.html#settings"><span>⚙</span>Account Settings</a>
-  </nav>
-
-  <div class="sidebar-bottom">
-    <button id="sidebar-signout" type="button" class="sidebar-signout">
-      <span>↪</span> Sign out
-    </button>
-  </div>
-
-</aside>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-inner">
-
-    <div class="hero-copy">
-      <div class="pill">Fundraising made simple</div>
-
-      <h1>
-        Help make a difference for the people and causes you care about.
-      </h1>
-
-      <p>
-        GiveForward makes it simple to tell your story, set a clear goal,
-        reach the people who care and turn everyday generosity into meaningful support.
-      </p>
-
-      <div class="actions">
-        <a href="create.html" class="btn large">Start a fundraiser</a>
-        <a href="#discover" class="link">Find a fundraiser →</a>
+  <section class="hero">
+    <div class="container">
+      <h1>Fund Dreams. Empower Communities.</h1>
+      <p>The trusted crowdfunding platform for medical bills, education, emergencies, and community projects across Nigeria.</p>
+      <div class="hero-actions">
+        <a href="create.html" class="btn btn-primary">Start a Campaign</a>
+        <a href="#campaigns-section" class="btn btn-outline">Browse Campaigns</a>
       </div>
+    </div>
+  </section>
 
-      <div class="trust">
-        <span>✓ Easy to start</span>
-        <span>✓ Share anywhere</span>
-        <span>✓ Secure payments</span>
+  <main class="container main-content" id="campaigns-section">
+    <div class="filter-bar">
+      <h2>Active Campaigns</h2>
+      <div class="category-pills">
+        <button class="pill active" data-category="all">All</button>
+        <button class="pill" data-category="Medical">Medical</button>
+        <button class="pill" data-category="Education">Education</button>
+        <button class="pill" data-category="Emergency">Emergency</button>
+        <button class="pill" data-category="Community">Community</button>
+        <button class="pill" data-category="Business">Business</button>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="hero-photo">
-        <img
-          src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=85"
-          alt="People supporting a community cause"
-        >
-      </div>
-
-      <div class="floating-card">
-        <b>$7,200</b>
-        <span>raised of $10,000</span>
-        <div class="bar"><i style="width:72%"></i></div>
-        <small>84 people have donated</small>
-      </div>
+    <div id="campaigns-grid" class="campaigns-grid">
+      <p>Loading campaigns...</p>
     </div>
+  </main>
 
-  </div>
-</section>
-
-<!-- INTRO -->
-<section class="section intro-section">
-  <div class="container intro-grid">
-
-    <div>
-      <div class="kicker">Why GiveForward</div>
-      <h2>When someone needs a little help, every contribution can matter.</h2>
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 GiveFarward. Built to move generosity forward.</p>
     </div>
+  </footer>
 
-    <div class="intro-copy">
-      <p>
-        A fundraiser can start with a difficult moment, a personal dream,
-        a community project or simply a desire to help someone move forward.
-        GiveForward gives that story a place to be shared.
-      </p>
-      <p>
-        Whether you're raising money for an emergency, education, community
-        work or a cause close to your heart, you can create your fundraiser,
-        share it with your network and let people contribute securely.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<!-- DISCOVER -->
-<section id="discover" class="section">
-  <div class="container">
-
-    <div class="heading-row">
-      <div>
-        <div class="kicker">Discover</div>
-        <h2>Fundraisers you can support</h2>
-        <p class="section-lead">
-          Explore real stories, goals and causes looking for a helping hand.
-        </p>
-      </div>
-
-      <input id="search" placeholder="Search fundraisers..." aria-label="Search fundraisers">
-    </div>
-
-    <div id="campaigns" class="grid"></div>
-
-  </div>
-</section>
-
-<!-- FEATURE IMAGE STORY -->
-<section class="feature-section">
-  <div class="container feature-grid">
-
-    <div class="feature-image">
-      <img
-        src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1200&q=85"
-        alt="Community members standing together"
-      >
-    </div>
-
-    <div class="feature-copy">
-      <div class="kicker">More than a donation</div>
-      <h2>Support can be a powerful way of saying, “You're not alone.”</h2>
-
-      <p>
-        Behind every fundraiser is a person, a family, a classroom,
-        a neighborhood or a dream. The amount someone gives is only one
-        part of the story. Sharing a fundraiser can also help it reach
-        someone who is able to make a difference.
-      </p>
-
-      <p>
-        GiveForward is built around that simple idea: make it easier for
-        people to ask for help and easier for others to respond.
-      </p>
-
-      <a href="#how" class="link">See how GiveForward works →</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how" class="section muted-bg">
-  <div class="container">
-
-    <div class="center">
-      <div class="kicker">How it works</div>
-      <h2>Three simple steps</h2>
-      <p class="section-lead center-lead">
-        From your first idea to your first supporter, the process stays simple.
-      </p>
-    </div>
-
-    <div class="steps">
-
-      <div>
-        <strong>01</strong>
-        <h3>Create</h3>
-        <p>
-          Set your goal, choose a category and explain clearly why you're raising money.
-        </p>
-      </div>
-
-      <div>
-        <strong>02</strong>
-        <h3>Share</h3>
-        <p>
-          Send your fundraiser to friends, family and your wider community.
-          Every share can help your story travel further.
-        </p>
-      </div>
-
-      <div>
-        <strong>03</strong>
-        <h3>Get support</h3>
-        <p>
-          People can contribute securely and follow your fundraising progress
-          as your campaign moves toward its goal.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- VALUES -->
-<section class="section values-section">
-  <div class="container">
-
-    <div class="center">
-      <div class="kicker">Built around people</div>
-      <h2>Simple tools. Human stories. Real support.</h2>
-    </div>
-
-    <div class="values-grid">
-
-      <article class="value-card">
-        <img
-          src="https://images.unsplash.com/photo-1509099836639-18ba02c7f1f4?auto=format&fit=crop&w=900&q=85"
-          alt="Children learning together"
-        >
-        <div>
-          <h3>Tell your story</h3>
-          <p>
-            Give supporters a clear picture of what you're facing,
-            what you're building and why their help matters.
-          </p>
-        </div>
-      </article>
-
-      <article class="value-card">
-        <img
-          src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=85"
-          alt="People working together"
-        >
-        <div>
-          <h3>Bring people together</h3>
-          <p>
-            Fundraising becomes stronger when people can share a common
-            reason to care and contribute.
-          </p>
-        </div>
-      </article>
-
-      <article class="value-card">
-        <img
-          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85"
-          alt="Friends supporting each other"
-        >
-        <div>
-          <h3>Keep moving forward</h3>
-          <p>
-            Every contribution can help turn a difficult moment into
-            the next step toward a better one.
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final-cta">
-  <div class="container final-cta-inner">
-    <div>
-      <div class="kicker">Ready when you are</div>
-      <h2>Have a cause worth sharing?</h2>
-      <p>
-        Start your fundraiser, tell your story and give people a chance to stand with you.
-      </p>
-    </div>
-
-    <a href="create.html" class="btn large">Start a fundraiser</a>
-  </div>
-</section>
-
-<footer>
-  <div class="container foot">
-    <b>♥ GiveForward</b>
-    <span>Fundraising made simple.</span>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
-<script src="app.js"></script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
 </body>
-       </html>
-           
+  </html>
+  
