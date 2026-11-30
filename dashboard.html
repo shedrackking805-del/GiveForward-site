@@ -1,406 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>My Account - GiveForward</title>
-
-  <link rel="stylesheet" href="style.css">
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Account - GiveForward</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
 
 <header>
   <div class="container nav">
-
-    <a href="index.html" class="brand">
-      <span>♥</span> GiveForward
-    </a>
+    <a href="index.html" class="brand"><span>♥</span> GiveForward</a>
 
     <nav>
       <a href="index.html">Home</a>
       <a href="create.html">Start a fundraiser</a>
     </nav>
-
   </div>
 </header>
 
-
 <main class="dashboard-page">
-
   <div class="container">
 
     <section class="dashboard-header">
-
       <div>
+        <div class="kicker">Your account</div>
 
-        <div class="kicker">
-          Your account
-        </div>
-
-        <h1 id="welcome">
-          Welcome back
-        </h1>
+        <h1 id="welcome">Welcome back</h1>
 
         <p class="muted-text" id="userEmail">
           Loading account...
         </p>
-
       </div>
 
-      <button
-        class="btn"
-        id="signOutButton"
-        type="button">
-
+      <button class="btn" id="signOutButton" type="button">
         Sign out
-
       </button>
-
     </section>
-
 
     <section class="dashboard-grid">
 
+      <div class="dashboard-card" id="fundraisers">
+        <div class="dashboard-icon">📋</div>
 
-      <div class="dashboard-card">
-
-        <div class="dashboard-icon">
-          📋
-        </div>
-
-        <h2>
-          My Fundraisers
-        </h2>
+        <h2>My Fundraisers</h2>
 
         <p>
           View and manage the fundraisers you create.
         </p>
 
-        <a
-          href="#"
-          class="btn outline"
-          onclick="comingSoon(event)">
-
+        <a href="#fundraisers-list" class="btn outline">
           View fundraisers
-
         </a>
-
       </div>
 
-
-
       <div class="dashboard-card">
+        <div class="dashboard-icon">➕</div>
 
-        <div class="dashboard-icon">
-          ➕
-        </div>
-
-        <h2>
-          Start a Fundraiser
-        </h2>
+        <h2>Start a Fundraiser</h2>
 
         <p>
           Create a fundraiser and share your story with others.
         </p>
 
-        <a
-          href="create.html"
-          class="btn">
-
+        <a href="create.html" class="btn">
           Create fundraiser
-
         </a>
-
       </div>
 
+      <div class="dashboard-card" id="funds">
+        <div class="dashboard-icon">💰</div>
 
+        <h2>Funds Raised</h2>
 
-      <div class="dashboard-card">
-
-        <div class="dashboard-icon">
-          💰
-        </div>
-
-        <h2>
-          Funds Raised
-        </h2>
-
-        <p class="dashboard-number">
-          $0
-        </p>
+        <p class="dashboard-number">$0</p>
 
         <span class="tiny">
           Your total funds raised
         </span>
-
       </div>
-
 
     </section>
 
+    <section class="dashboard-info" id="fundraisers-list">
+      <h2>My Fundraisers</h2>
 
-    <section class="dashboard-info">
+      <p class="muted-text">
+        Your fundraiser list will appear here as the fundraiser database
+        is connected to your account.
+      </p>
+    </section>
 
-      <h2>
-        Account information
-      </h2>
-
-
-      <div class="info-row">
-
-        <span>
-          Email
-        </span>
-
-        <strong id="emailInfo">
-          Loading...
-        </strong>
-
-      </div>
-
+    <section class="dashboard-info" id="settings">
+      <h2>Account Settings</h2>
 
       <div class="info-row">
-
-        <span>
-          Account status
-        </span>
-
-        <strong id="accountStatus">
-          Checking...
-        </strong>
-
+        <span>Email</span>
+        <strong id="emailInfo">Loading...</strong>
       </div>
 
+      <div class="info-row">
+        <span>Account status</span>
+        <strong id="accountStatus">Checking...</strong>
+      </div>
 
     </section>
 
   </div>
-
 </main>
-
 
 <script src="supabase.js"></script>
 
-
 <script>
-
-/*
- * Use the Supabase client created in supabase.js.
- * Do not create another client here.
- */
-
 async function loadAccount() {
-
   try {
 
     const {
-      data: {
-        session
-      },
+      data: { session },
       error
     } = await supabase.auth.getSession();
 
-
     if (error) {
-
-      console.error(
-        "Session error:",
-        error
-      );
-
-      window.location.href =
-        "account.html";
-
+      console.error("Session error:", error);
+      window.location.href = "account.html";
       return;
-
     }
-
 
     if (!session || !session.user) {
-
-      window.location.href =
-        "account.html";
-
+      window.location.href = "account.html";
       return;
-
     }
 
+    const user = session.user;
+    const email = user.email || "";
 
-    const user =
-      session.user;
-
-
-    const email =
-      user.email || "";
-
-
-    document.getElementById(
-      "userEmail"
-    ).textContent =
-      email;
-
-
-    document.getElementById(
-      "emailInfo"
-    ).textContent =
-      email;
-
+    document.getElementById("userEmail").textContent = email;
+    document.getElementById("emailInfo").textContent = email;
 
     const name =
       user.user_metadata?.full_name ||
       email.split("@")[0] ||
       "there";
 
-
-    document.getElementById(
-      "welcome"
-    ).textContent =
+    document.getElementById("welcome").textContent =
       "Welcome back, " + name;
 
-
-    document.getElementById(
-      "accountStatus"
-    ).textContent =
+    document.getElementById("accountStatus").textContent =
       user.email_confirmed_at
         ? "Verified ✓"
         : "Email confirmation pending";
 
-
+  } catch (error) {
+    console.error("Account loading error:", error);
+    window.location.href = "account.html";
   }
-
-  catch (error) {
-
-    console.error(
-      "Account loading error:",
-      error
-    );
-
-    window.location.href =
-      "account.html";
-
-  }
-
 }
 
+document.getElementById("signOutButton").addEventListener("click", async function () {
 
+  const button = document.getElementById("signOutButton");
 
-/*
- * Sign out
- */
+  button.disabled = true;
+  button.textContent = "Signing out...";
 
-document
-  .getElementById("signOutButton")
-  .addEventListener(
-    "click",
-    async function () {
+  const { error } = await supabase.auth.signOut();
 
-      const button =
-        document.getElementById(
-          "signOutButton"
-        );
+  if (error) {
+    console.error("Sign out error:", error);
+    alert("Unable to sign out right now.");
 
-
-      button.disabled =
-        true;
-
-      button.textContent =
-        "Signing out...";
-
-
-      const {
-        error
-      } =
-        await supabase.auth.signOut();
-
-
-      if (error) {
-
-        console.error(
-          "Sign out error:",
-          error
-        );
-
-        alert(
-          "Unable to sign out right now."
-        );
-
-        button.disabled =
-          false;
-
-        button.textContent =
-          "Sign out";
-
-        return;
-
-      }
-
-
-      window.location.href =
-        "index.html";
-
-    }
-  );
-
-
-
-/*
- * Temporary fundraiser message
- */
-
-function comingSoon(event) {
-
-  event.preventDefault();
-
-  alert(
-    "Your fundraiser list will appear here once we connect the fundraiser database."
-  );
-
-}
-
-
-
-/*
- * Keep the dashboard updated
- * if the authentication state changes.
- */
-
-supabase.auth.onAuthStateChange(
-  function (event, session) {
-
-    console.log(
-      "Dashboard auth event:",
-      event
-    );
-
-
-    if (
-      !session &&
-      event !== "INITIAL_SESSION"
-    ) {
-
-      window.location.href =
-        "account.html";
-
-    }
-
+    button.disabled = false;
+    button.textContent = "Sign out";
+    return;
   }
-);
 
+  window.location.href = "index.html";
+});
 
+supabase.auth.onAuthStateChange(function (event, session) {
+  console.log("Dashboard auth event:", event);
 
-/*
- * Load the account.
- */
+  if (!session && event !== "INITIAL_SESSION") {
+    window.location.href = "account.html";
+  }
+});
 
 loadAccount();
-
 </script>
 
 </body>
-
-</html>
+  </html>
+  
