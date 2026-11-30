@@ -1,58 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  >
-
-  <title>Fundraiser — GiveForward</title>
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundraiser — GiveForward</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 
 <body>
 
-
 <header>
-
   <div class="container nav">
-
-    <a
-      href="index.html"
-      class="brand"
-    >
-      <span>♥</span>
-      GiveForward
+    <a href="index.html" class="brand">
+      <span>♥</span> GiveForward
     </a>
 
-
     <nav>
-
-      <a href="index.html">
-        Discover
-      </a>
-
-      <a href="create.html">
-        Start a fundraiser
-      </a>
-
+      <a href="index.html">Discover</a>
+      <a href="create.html">Start a fundraiser</a>
     </nav>
-
   </div>
-
 </header>
-
-
 
 <main class="container">
 
@@ -60,196 +28,87 @@
 
     <div class="campaign-layout">
 
-
-      <!-- CAMPAIGN CONTENT -->
-
       <section class="campaign-main">
 
-
-        <div
-          id="campaign-image"
-          class="campaign-image"
-        >
+        <div id="campaign-image" class="campaign-image">
           GiveForward
         </div>
 
-
-        <div
-          id="category"
-          class="kicker"
-        >
+        <div id="category" class="kicker">
           Fundraiser
         </div>
 
-
-        <h1 id="title">
-          Loading fundraiser...
-        </h1>
-
+        <h1 id="title">Loading fundraiser...</h1>
 
         <div class="story">
-
-          <p id="story">
-            Loading fundraiser story...
-          </p>
-
+          <p id="story">Loading fundraiser story...</p>
         </div>
 
+        <div class="campaign-support-note">
+          <div class="kicker">Why your support matters</div>
+          <p>
+            Every contribution, big or small, can help someone take the next step.
+            If you cannot donate, sharing this fundraiser can still help it reach
+            someone who can.
+          </p>
+        </div>
 
       </section>
 
-
-
-      <!-- DONATION CARD -->
-
       <aside class="donate-box">
 
-
         <div class="bar">
-
-          <i
-            id="progress"
-            style="width:0%"
-          ></i>
-
+          <i id="progress" style="width:0%"></i>
         </div>
-
 
         <div class="raised">
-
-          <b id="raised">
-            $0
-          </b>
-
-          <span id="goal">
-            raised of $0
-          </span>
-
+          <b id="raised">$0</b>
+          <span id="goal"> raised of $0</span>
         </div>
 
-
-        <p
-          id="donors"
-          class="muted-text"
-        >
+        <p id="donors" class="muted-text">
           0 people have donated
         </p>
 
-
-        <button
-          type="button"
-          class="btn full"
-          onclick="openDonate()"
-        >
+        <button type="button" class="btn full" onclick="openDonate()">
           Donate
         </button>
 
-
-        <button
-          type="button"
-          class="outline full"
-          onclick="share()"
-        >
+        <button type="button" class="outline full" onclick="share()">
           Share
         </button>
 
-
         <div class="note">
-
-          Your donation will be securely
-          processed through Flutterwave.
-
+          Your donation will be securely processed through Flutterwave.
         </div>
-
 
       </aside>
 
-
     </div>
-
   </div>
-
 </main>
 
-
-
 <!-- DONATION MODAL -->
-
-<div
-  id="modal"
-  class="modal"
->
-
+<div id="modal" class="modal">
 
   <div class="modal-card">
 
-
-    <button
-      type="button"
-      class="close"
-      onclick="closeDonate()"
-      aria-label="Close"
-    >
+    <button type="button" class="close" onclick="closeDonate()" aria-label="Close">
       ×
     </button>
 
+    <h2>Support this fundraiser</h2>
 
-    <h2>
-      Support this fundraiser
-    </h2>
-
-
-    <p>
-      Choose how much you'd like to donate.
-    </p>
-
-
-
-    <!-- AMOUNT BUTTONS -->
+    <p>Choose how much you'd like to donate.</p>
 
     <div class="amounts">
-
-
-      <button
-        type="button"
-        onclick="pick(10)"
-      >
-        $10
-      </button>
-
-
-      <button
-        type="button"
-        onclick="pick(25)"
-      >
-        $25
-      </button>
-
-
-      <button
-        type="button"
-        onclick="pick(50)"
-      >
-        $50
-      </button>
-
-
-      <button
-        type="button"
-        onclick="pick(100)"
-      >
-        $100
-      </button>
-
-
+      <button type="button" onclick="pick(10)">$10</button>
+      <button type="button" onclick="pick(25)">$25</button>
+      <button type="button" onclick="pick(50)">$50</button>
+      <button type="button" onclick="pick(100)">$100</button>
     </div>
 
-
-
-    <label for="custom">
-      Donation amount
-    </label>
-
+    <label for="custom">Donation amount</label>
 
     <input
       id="custom"
@@ -260,12 +119,7 @@
       placeholder="Enter amount"
     >
 
-
-
-    <label for="donorEmail">
-      Email address
-    </label>
-
+    <label for="donorEmail">Email address</label>
 
     <input
       id="donorEmail"
@@ -273,8 +127,6 @@
       placeholder="you@example.com"
       autocomplete="email"
     >
-
-
 
     <button
       id="paymentButton"
@@ -285,117 +137,175 @@
       Continue to payment
     </button>
 
-
     <p class="tiny">
-      You'll be redirected to Flutterwave
-      to complete your donation.
+      You'll be redirected to Flutterwave to complete your donation.
     </p>
 
-
   </div>
-
 </div>
 
+<!-- SUCCESS MESSAGE -->
+<div id="donation-success" class="success-modal" aria-hidden="true">
+  <div class="success-card">
 
+    <div class="success-icon">✓</div>
 
-<!-- SUPABASE -->
+    <h2>Thank you for donating! 💚</h2>
+
+    <p>
+      Every contribution, big or small, can help someone take the next step.
+    </p>
+
+    <p>
+      Together, small acts of generosity can create meaningful change.
+    </p>
+
+    <p>
+      Your support can turn someone's difficult moment into a hopeful one.
+    </p>
+
+    <p class="success-final">
+      Give what you can. Share what matters. Help someone move forward.
+    </p>
+
+    <button type="button" class="btn full" onclick="closeDonationSuccess()">
+      Continue
+    </button>
+
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script src="supabase.js"></script>
-
 <script src="app.js"></script>
 
-
-
-<!-- FLUTTERWAVE PAYMENT -->
-
 <script>
+function showDonationSuccess() {
+  const success = document.getElementById("donation-success");
+  if (!success) return;
 
-async function checkout() {
+  success.classList.add("open");
+  success.setAttribute("aria-hidden", "false");
+}
 
-  const button =
-    document.getElementById("paymentButton");
+function closeDonationSuccess() {
+  const success = document.getElementById("donation-success");
+  if (!success) return;
 
+  success.classList.remove("open");
+  success.setAttribute("aria-hidden", "true");
 
-  const amount =
-    Number(
-      document.getElementById("custom").value
-    );
-
-
-  const email =
-    document.getElementById("donorEmail")
-      .value
-      .trim();
-
-
-  const campaignId =
-    new URLSearchParams(
-      window.location.search
-    ).get("id");
-
-
-  if (!amount || amount <= 0) {
-
-    alert(
-      "Please enter a valid donation amount."
-    );
-
-    return;
-
-  }
-
-
-  if (!email) {
-
-    alert(
-      "Please enter your email address."
-    );
-
-    return;
-
-  }
-
-
-  if (!email.includes("@")) {
-
-    alert(
-      "Please enter a valid email address."
-    );
-
-    return;
-
-  }
-
-
-  if (!campaignId) {
-
-    alert(
-      "Campaign ID is missing."
-    );
-
-    return;
-
-  }
-
-
-  const txRef =
-    "GF-" + Date.now();
-
-
-  const redirectUrl =
+  const cleanUrl =
     window.location.origin +
     window.location.pathname +
     "?id=" +
-    encodeURIComponent(campaignId);
+    encodeURIComponent(
+      new URLSearchParams(window.location.search).get("id") || ""
+    );
 
+  window.history.replaceState({}, document.title, cleanUrl);
+}
 
-  button.disabled = true;
+function updateLocalCampaignAfterDonation(amount) {
+  const campaignId =
+    new URLSearchParams(window.location.search).get("id");
 
-  button.textContent =
-    "Connecting to payment...";
+  if (!campaignId || !amount) return;
 
+  try {
+    const stored =
+      JSON.parse(
+        localStorage.getItem("giveforward_campaigns") || "null"
+      );
+
+    if (!Array.isArray(stored)) return;
+
+    const campaign =
+      stored.find(c => String(c.id) === String(campaignId));
+
+    if (!campaign) return;
+
+    campaign.raised =
+      Number(campaign.raised || 0) +
+      Number(amount);
+
+    campaign.donors =
+      Number(campaign.donors || 0) + 1;
+
+    localStorage.setItem(
+      "giveforward_campaigns",
+      JSON.stringify(stored)
+    );
+
+  } catch (error) {
+    console.error(
+      "Unable to update local fundraiser display:",
+      error
+    );
+  }
+}
+
+async function verifyReturnedPayment() {
+  const params =
+    new URLSearchParams(window.location.search);
+
+  const status =
+    (params.get("status") || "").toLowerCase();
+
+  const transactionId =
+    params.get("transaction_id") ||
+    params.get("transactionId");
+
+  const txRef =
+    params.get("tx_ref") ||
+    params.get("txRef");
+
+  const campaignId =
+    params.get("id");
+
+  /*
+   * Only attempt verification when Flutterwave
+   * actually returned a transaction.
+   */
+  if (
+    !transactionId ||
+    !txRef ||
+    !campaignId
+  ) {
+    return;
+  }
+
+  /*
+   * Flutterwave may return a non-success status.
+   * We do not insert anything unless the server
+   * verifies the transaction as successful.
+   */
+  if (
+    status &&
+    status !== "successful" &&
+    status !== "success"
+  ) {
+    alert(
+      "The payment was not completed successfully."
+    );
+    return;
+  }
+
+  /*
+   * Prevent the same browser from repeatedly
+   * sending the same verification request.
+   * The Edge Function also has a UNIQUE tx_ref
+   * safeguard, so this is only an extra layer.
+   */
+  const verificationKey =
+    "giveforward_verified_" + txRef;
+
+  if (
+    localStorage.getItem(verificationKey) === "1"
+  ) {
+    showDonationSuccess();
+    return;
+  }
 
   try {
 
@@ -404,132 +314,238 @@ async function checkout() {
         SUPABASE_URL +
         "/functions/v1/create-flutterwave-payment",
         {
-
           method: "POST",
 
           headers: {
-
-            "Content-Type":
-              "application/json",
-
-            "apikey":
-              SUPABASE_PUBLISHABLE_KEY
-
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY
           },
 
-          body:
-            JSON.stringify({
-
-              amount:
-                amount,
-
-              currency:
-                "USD",
-
-              email:
-                email,
-
-              name:
-                "GiveForward Donor",
-
-              tx_ref:
-                txRef,
-
-              campaign_id:
-                campaignId,
-
-              redirect_url:
-                redirectUrl
-
-            })
-
+          body: JSON.stringify({
+            action: "verify",
+            transaction_id: transactionId,
+            tx_ref: txRef,
+            campaign_id: campaignId
+          })
         }
       );
 
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        "The verification server returned an invalid response."
+      );
+    }
+
+    console.log(
+      "GiveForward payment verification:",
+      data
+    );
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error ||
+        data.message ||
+        "Payment could not be verified."
+      );
+    }
+
+    localStorage.setItem(
+      verificationKey,
+      "1"
+    );
+
+    if (!data.already_recorded) {
+      updateLocalCampaignAfterDonation(
+        Number(data.amount || 0)
+      );
+    }
+
+    /*
+     * Re-read the campaign so the visible amount
+     * reflects the verified donation.
+     */
+    const id =
+      new URLSearchParams(window.location.search).get("id");
+
+    if (id && typeof loadCampaign === "function") {
+      loadCampaign(id);
+    }
+
+    showDonationSuccess();
+
+  } catch (error) {
+    console.error(
+      "GiveForward payment verification error:",
+      error
+    );
+
+    alert(
+      "Your payment returned successfully, but we could not verify it yet. Please contact GiveForward support with your transaction reference: " +
+      txRef
+    );
+  }
+}
+
+async function checkout() {
+
+  const button =
+    document.getElementById("paymentButton");
+
+  const amount =
+    Number(
+      document.getElementById("custom").value
+    );
+
+  const email =
+    document.getElementById("donorEmail")
+      .value
+      .trim();
+
+  const campaignId =
+    new URLSearchParams(
+      window.location.search
+    ).get("id");
+
+  if (!amount || amount <= 0) {
+    alert("Please enter a valid donation amount.");
+    return;
+  }
+
+  if (!email) {
+    alert("Please enter your email address.");
+    return;
+  }
+
+  if (!email.includes("@")) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  if (!campaignId) {
+    alert("Campaign ID is missing.");
+    return;
+  }
+
+  const txRef =
+    "GF-" + Date.now();
+
+  const redirectUrl =
+    window.location.origin +
+    window.location.pathname +
+    "?id=" +
+    encodeURIComponent(campaignId);
+
+  button.disabled = true;
+  button.textContent = "Connecting to payment...";
+
+  /*
+   * Keep a local copy of the transaction reference.
+   * The actual source of truth remains the server-side
+   * Flutterwave verification.
+   */
+  localStorage.setItem(
+    "giveforward_pending_payment",
+    JSON.stringify({
+      tx_ref: txRef,
+      campaign_id: campaignId,
+      amount,
+      created_at: Date.now()
+    })
+  );
+
+  try {
+
+    const response =
+      await fetch(
+        SUPABASE_URL +
+        "/functions/v1/create-flutterwave-payment",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY
+          },
+
+          body: JSON.stringify({
+            amount,
+            currency: "USD",
+            email,
+            name: "GiveForward Donor",
+            tx_ref: txRef,
+            campaign_id: campaignId,
+            redirect_url: redirectUrl
+          })
+        }
+      );
 
     let data;
 
-
     try {
-
-      data =
-        await response.json();
-
-    }
-
-    catch {
-
+      data = await response.json();
+    } catch {
       throw new Error(
         "The payment server returned an invalid response."
       );
-
     }
-
 
     console.log(
       "GiveForward payment response:",
       data
     );
 
-
     if (!response.ok) {
-
       throw new Error(
         data.error ||
         data.message ||
         "Payment server returned an error."
       );
-
     }
 
-
     if (!data.payment_link) {
-
       throw new Error(
         "Flutterwave payment link was not returned."
       );
-
     }
 
-
-    button.textContent =
-      "Opening Flutterwave...";
-
+    button.textContent = "Opening Flutterwave...";
 
     window.location.href =
       data.payment_link;
 
-  }
-
-
-  catch (error) {
+  } catch (error) {
 
     console.error(
       "GiveForward payment error:",
       error
     );
 
+    localStorage.removeItem(
+      "giveforward_pending_payment"
+    );
 
     alert(
       "Payment connection failed: " +
       error.message
     );
 
-
-    button.disabled =
-      false;
-
-
-    button.textContent =
-      "Continue to payment";
-
+    button.disabled = false;
+    button.textContent = "Continue to payment";
   }
-
 }
 
+document.addEventListener(
+  "DOMContentLoaded",
+  function () {
+    verifyReturnedPayment();
+  }
+);
 </script>
 
-
 </body>
-
-</html>
+          </html>
+          
