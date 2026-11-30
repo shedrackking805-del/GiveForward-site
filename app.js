@@ -11,7 +11,6 @@ const seed = [
     story:
       "We are raising funds to provide essential school supplies and learning materials to children in our community. Every contribution helps give a child the tools they need to learn."
   },
-
   {
     id: 2,
     title: "Emergency support for a family rebuilding",
@@ -24,7 +23,6 @@ const seed = [
     story:
       "After an unexpected emergency, this family needs help covering immediate living expenses while they get back on their feet. Thank you for helping them through this difficult period."
   },
-
   {
     id: 3,
     title: "Community project to improve our neighborhood",
@@ -40,67 +38,38 @@ const seed = [
 ];
 
 let campaigns =
-  JSON.parse(
-    localStorage.getItem("giveforward_campaigns") || "null"
-  ) || seed;
-
-
-/* =========================
-   CAMPAIGNS
-========================= */
+  JSON.parse(localStorage.getItem("giveforward_campaigns") || "null") || seed;
 
 function save() {
-  localStorage.setItem(
-    "giveforward_campaigns",
-    JSON.stringify(campaigns)
-  );
+  localStorage.setItem("giveforward_campaigns", JSON.stringify(campaigns));
 }
 
 function fmt(number) {
-  return "$" +
-    Number(number).toLocaleString("en-US");
+  return "$" + Number(number).toLocaleString("en-US", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
 }
 
 function card(c) {
   const percentage =
-    Math.min(
-      100,
-      (Number(c.raised) / Number(c.goal)) * 100
-    );
+    Math.min(100, (Number(c.raised) / Number(c.goal)) * 100);
 
   const image = c.image || "";
 
   return `
     <article class="card">
-
       <a href="campaign.html?id=${encodeURIComponent(c.id)}">
-
         <div
           class="thumb"
-          style="
-            background-image:url('${image}');
-            background-size:cover;
-            background-position:center;
-            min-height:220px;
-            display:flex;
-            align-items:flex-end;
-            padding:18px;
-          "
+          style="background-image:url('${image}')"
         >
-          ${
-            image
-              ? ""
-              : `<span>${c.category || "Fundraiser"}</span>`
-          }
+          ${image ? "" : `<span>${c.category || "Fundraiser"}</span>`}
         </div>
-
       </a>
 
       <div class="card-body">
-
-        <div class="kicker">
-          ${c.category || "Fundraiser"}
-        </div>
+        <div class="kicker">${c.category || "Fundraiser"}</div>
 
         <h3>
           <a href="campaign.html?id=${encodeURIComponent(c.id)}">
@@ -120,17 +89,13 @@ function card(c) {
         <p class="muted-text">
           ${c.donors || 0} people have donated
         </p>
-
       </div>
-
     </article>
   `;
 }
 
 function render(list = campaigns) {
-  const element =
-    document.getElementById("campaigns");
-
+  const element = document.getElementById("campaigns");
   if (!element) return;
 
   element.innerHTML =
@@ -140,595 +105,281 @@ function render(list = campaigns) {
 }
 
 function setText(id, text) {
-  const element =
-    document.getElementById(id);
-
-  if (element) {
-    element.textContent = text;
-  }
+  const element = document.getElementById(id);
+  if (element) element.textContent = text;
 }
-
-
-/* =========================
-   CAMPAIGN PAGE
-========================= */
 
 function loadCampaign(id) {
   const campaign =
-    campaigns.find(
-      c =>
-        String(c.id) === String(id)
-    );
+    campaigns.find(c => String(c.id) === String(id));
 
   if (!campaign) {
     setText("title", "Fundraiser not found");
-    setText(
-      "story",
-      "This fundraiser could not be found."
-    );
+    setText("story", "This fundraiser could not be found.");
     return;
   }
 
-  document.title =
-    campaign.title +
-    " — GiveForward";
-
+  document.title = campaign.title + " — GiveForward";
   setText("title", campaign.title);
   setText("category", campaign.category);
   setText("story", campaign.story);
   setText("raised", fmt(campaign.raised));
-  setText(
-    "goal",
-    " raised of " + fmt(campaign.goal)
-  );
-
-  setText(
-    "donors",
-    (campaign.donors || 0) +
-    " people have donated"
-  );
+  setText("goal", " raised of " + fmt(campaign.goal));
+  setText("donors", (campaign.donors || 0) + " people have donated");
 
   const percentage =
     Math.min(
       100,
-      (Number(campaign.raised) /
-        Number(campaign.goal)) *
-        100
+      (Number(campaign.raised) / Number(campaign.goal)) * 100
     );
 
-  const progress =
-    document.getElementById("progress");
-
-  if (progress) {
-    progress.style.width =
-      percentage + "%";
-  }
+  const progress = document.getElementById("progress");
+  if (progress) progress.style.width = percentage + "%";
 
   if (campaign.image) {
-    const image =
-      document.getElementById(
-        "campaign-image"
-      );
-
+    const image = document.getElementById("campaign-image");
     if (image) {
-      image.style.backgroundImage =
-        `url("${campaign.image}")`;
-
-      image.style.backgroundSize =
-        "cover";
-
-      image.style.backgroundPosition =
-        "center";
-
+      image.style.backgroundImage = `url("${campaign.image}")`;
+      image.style.backgroundSize = "cover";
+      image.style.backgroundPosition = "center";
       image.textContent = "";
     }
   }
 }
 
-
 /* =========================
-   DONATION
+   DONATION MODAL
 ========================= */
 
 let selected = 25;
 
 function openDonate() {
-  const modal =
-    document.getElementById("modal");
-
-  if (modal) {
-    modal.classList.add("open");
-  }
+  const modal = document.getElementById("modal");
+  if (modal) modal.classList.add("open");
 }
 
 function closeDonate() {
-  const modal =
-    document.getElementById("modal");
-
-  if (modal) {
-    modal.classList.remove("open");
-  }
+  const modal = document.getElementById("modal");
+  if (modal) modal.classList.remove("open");
 }
 
 function pick(amount) {
   selected = amount;
 
-  const custom =
-    document.getElementById("custom");
-
-  if (custom) {
-    custom.value = amount;
-  }
+  const custom = document.getElementById("custom");
+  if (custom) custom.value = amount;
 }
 
 function share() {
   navigator.clipboard
     .writeText(window.location.href)
-    .then(() => {
-      alert("Campaign link copied!");
-    })
-    .catch(() => {
-      alert(
-        "Copy the page URL to share this fundraiser."
-      );
-    });
+    .then(() => alert("Campaign link copied!"))
+    .catch(() => alert("Copy the page URL to share this fundraiser."));
 }
-
 
 /* =========================
    PROFILE SIDEBAR
 ========================= */
 
 function openProfileSidebar() {
-  const sidebar =
-    document.getElementById(
-      "profile-sidebar"
-    );
-
-  const overlay =
-    document.getElementById(
-      "sidebar-overlay"
-    );
+  const sidebar = document.getElementById("profile-sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
 
   if (!sidebar || !overlay) return;
 
   sidebar.classList.add("open");
   overlay.classList.add("open");
-
-  sidebar.setAttribute(
-    "aria-hidden",
-    "false"
-  );
+  sidebar.setAttribute("aria-hidden", "false");
+  document.body.classList.add("sidebar-open");
 }
 
 function closeProfileSidebar() {
-  const sidebar =
-    document.getElementById(
-      "profile-sidebar"
-    );
-
-  const overlay =
-    document.getElementById(
-      "sidebar-overlay"
-    );
+  const sidebar = document.getElementById("profile-sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
 
   if (!sidebar || !overlay) return;
 
   sidebar.classList.remove("open");
   overlay.classList.remove("open");
-
-  sidebar.setAttribute(
-    "aria-hidden",
-    "true"
-  );
+  sidebar.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("sidebar-open");
 }
-
 
 /* =========================
    AUTH AREA
 ========================= */
 
 async function updateAuthArea() {
-  const authArea =
-    document.getElementById(
-      "auth-area"
-    );
-
-  if (!authArea) return;
+  const authArea = document.getElementById("auth-area");
+  if (!authArea || !window.supabase) return;
 
   try {
-
     const {
-      data: {
-        session
-      },
+      data: { session },
       error
-    } =
-      await supabase.auth.getSession();
+    } = await supabase.auth.getSession();
 
     if (error) {
-      console.error(
-        "Session check failed:",
-        error
-      );
-
+      console.error("Session check failed:", error);
       return;
     }
 
-
-    /* =========================
-       LOGGED OUT
-    ========================= */
-
-    if (
-      !session ||
-      !session.user
-    ) {
-
+    if (!session || !session.user) {
       authArea.innerHTML = `
-
-        <a href="account.html">
-          Sign in
-        </a>
-
-        <a
-          href="create.html"
-          class="btn"
-        >
-          Start a fundraiser
-        </a>
-
+        <a href="account.html">Sign in</a>
+        <a href="create.html" class="btn">Start a fundraiser</a>
       `;
-
       return;
     }
 
-
-    /* =========================
-       LOGGED IN
-    ========================= */
-
-    const user =
-      session.user;
-
-    const email =
-      user.email ||
-      "Account";
-
+    const user = session.user;
+    const email = user.email || "Account";
     const name =
       user.user_metadata?.full_name ||
       email.split("@")[0] ||
       "Your Account";
 
-
     authArea.innerHTML = `
-
       <button
         id="profile-button"
         class="profile-button"
         type="button"
         aria-label="Open profile menu"
       >
-
-        <span class="profile-button-avatar">
-          👤
-        </span>
-
-        <span>
-          Profile
-        </span>
-
+        <span class="profile-button-avatar">👤</span>
+        <span>Profile</span>
       </button>
 
-      <a
-        href="create.html"
-        class="btn"
-      >
-        Start a fundraiser
-      </a>
-
+      <a href="create.html" class="btn">Start a fundraiser</a>
     `;
 
+    const sidebarName = document.getElementById("sidebar-name");
+    const sidebarEmail = document.getElementById("sidebar-email");
 
-    /* Put user information into sidebar */
-
-    const sidebarName =
-      document.getElementById(
-        "sidebar-name"
-      );
-
-    const sidebarEmail =
-      document.getElementById(
-        "sidebar-email"
-      );
-
-    if (sidebarName) {
-      sidebarName.textContent =
-        "Welcome, " + name;
-    }
-
-    if (sidebarEmail) {
-      sidebarEmail.textContent =
-        email;
-    }
-
-
-    /* Profile button */
+    if (sidebarName) sidebarName.textContent = "Welcome, " + name;
+    if (sidebarEmail) sidebarEmail.textContent = email;
 
     const profileButton =
-      document.getElementById(
-        "profile-button"
-      );
+      document.getElementById("profile-button");
 
     if (profileButton) {
-      profileButton.addEventListener(
-        "click",
-        openProfileSidebar
-      );
+      profileButton.addEventListener("click", openProfileSidebar);
     }
 
   } catch (error) {
-
-    console.error(
-      "Authentication check failed:",
-      error
-    );
-
+    console.error("Authentication check failed:", error);
   }
 }
-
-
-/* =========================
-   SIDEBAR EVENTS
-========================= */
 
 function setupSidebar() {
-
-  const closeButton =
-    document.getElementById(
-      "close-sidebar"
-    );
-
-  const overlay =
-    document.getElementById(
-      "sidebar-overlay"
-    );
-
-  const signoutButton =
-    document.getElementById(
-      "sidebar-signout"
-    );
-
+  const closeButton = document.getElementById("close-sidebar");
+  const overlay = document.getElementById("sidebar-overlay");
+  const signoutButton = document.getElementById("sidebar-signout");
 
   if (closeButton) {
-    closeButton.addEventListener(
-      "click",
-      closeProfileSidebar
-    );
+    closeButton.addEventListener("click", closeProfileSidebar);
   }
-
 
   if (overlay) {
-    overlay.addEventListener(
-      "click",
-      closeProfileSidebar
-    );
+    overlay.addEventListener("click", closeProfileSidebar);
   }
 
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeProfileSidebar();
+  });
 
-  /* Sign out */
+  if (signoutButton && window.supabase) {
+    signoutButton.addEventListener("click", async function () {
+      signoutButton.disabled = true;
+      signoutButton.textContent = "Signing out...";
 
-  if (signoutButton) {
+      const { error } = await supabase.auth.signOut();
 
-    signoutButton.addEventListener(
-      "click",
-      async function () {
+      if (error) {
+        console.error("Sign out error:", error);
+        alert("Unable to sign out right now.");
 
-        signoutButton.disabled =
-          true;
-
-        signoutButton.textContent =
-          "Signing out...";
-
-        const {
-          error
-        } =
-          await supabase.auth.signOut();
-
-        if (error) {
-
-          console.error(
-            "Sign out error:",
-            error
-          );
-
-          alert(
-            "Unable to sign out right now."
-          );
-
-          signoutButton.disabled =
-            false;
-
-          signoutButton.innerHTML =
-            "<span>↪</span> Sign out";
-
-          return;
-        }
-
-        window.location.href =
-          "index.html";
-
+        signoutButton.disabled = false;
+        signoutButton.innerHTML = "<span>↪</span> Sign out";
+        return;
       }
-    );
+
+      closeProfileSidebar();
+      window.location.href = "index.html";
+    });
   }
 }
-
-
-/* =========================
-   AUTH STATE LISTENER
-========================= */
 
 function watchAuthState() {
+  if (!window.supabase || !supabase.auth) return;
 
-  if (
-    !window.supabase ||
-    !supabase.auth
-  ) {
-    return;
-  }
-
-  supabase.auth.onAuthStateChange(
-    function (
-      event,
-      session
-    ) {
-
-      console.log(
-        "Auth event:",
-        event
-      );
-
-      updateAuthArea();
-
-    }
-  );
+  supabase.auth.onAuthStateChange(() => {
+    updateAuthArea();
+  });
 }
-
 
 /* =========================
    PAGE INITIALIZATION
 ========================= */
 
-document.addEventListener(
-  "DOMContentLoaded",
-  async function () {
+document.addEventListener("DOMContentLoaded", async function () {
+  render();
+  setupSidebar();
+  await updateAuthArea();
+  watchAuthState();
 
-    render();
+  const search = document.getElementById("search");
 
-    setupSidebar();
+  if (search) {
+    search.addEventListener("input", function () {
+      const query = search.value.toLowerCase();
 
-    await updateAuthArea();
-
-    watchAuthState();
-
-
-    /* =========================
-       SEARCH
-    ========================= */
-
-    const search =
-      document.getElementById(
-        "search"
+      render(
+        campaigns.filter(campaign =>
+          (
+            campaign.title +
+            " " +
+            campaign.category +
+            " " +
+            campaign.story
+          )
+            .toLowerCase()
+            .includes(query)
+        )
       );
-
-    if (search) {
-
-      search.addEventListener(
-        "input",
-        function () {
-
-          const query =
-            search.value
-              .toLowerCase();
-
-          render(
-            campaigns.filter(
-              campaign =>
-                (
-                  campaign.title +
-                  " " +
-                  campaign.category +
-                  " " +
-                  campaign.story
-                )
-                  .toLowerCase()
-                  .includes(query)
-            )
-          );
-
-        }
-      );
-
-    }
-
-
-    /* =========================
-       CREATE CAMPAIGN
-    ========================= */
-
-    const form =
-      document.getElementById(
-        "form"
-      );
-
-    if (form) {
-
-      form.addEventListener(
-        "submit",
-        function (event) {
-
-          event.preventDefault();
-
-          const data =
-            new FormData(form);
-
-          const campaign = {
-
-            id: Date.now(),
-
-            title:
-              data.get("title"),
-
-            category:
-              data.get("category"),
-
-            raised: 0,
-
-            goal:
-              Number(
-                data.get("goal")
-              ),
-
-            donors: 0,
-
-            story:
-              data.get("story"),
-
-            image:
-              data.get("image")
-
-          };
-
-          campaigns.unshift(
-            campaign
-          );
-
-          save();
-
-          window.location.href =
-            "campaign.html?id=" +
-            encodeURIComponent(
-              campaign.id
-            );
-
-        }
-      );
-
-    }
-
-
-    /* =========================
-       CAMPAIGN ID
-    ========================= */
-
-    const id =
-      new URLSearchParams(
-        window.location.search
-      ).get("id");
-
-    if (id) {
-      loadCampaign(id);
-    }
-
+    });
   }
-);
+
+  const form = document.getElementById("form");
+
+  if (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const data = new FormData(form);
+
+      const campaign = {
+        id: Date.now(),
+        title: data.get("title"),
+        category: data.get("category"),
+        raised: 0,
+        goal: Number(data.get("goal")),
+        donors: 0,
+        story: data.get("story"),
+        image: data.get("image")
+      };
+
+      campaigns.unshift(campaign);
+      save();
+
+      window.location.href =
+        "campaign.html?id=" + encodeURIComponent(campaign.id);
+    });
+  }
+
+  const id =
+    new URLSearchParams(window.location.search).get("id");
+
+  if (id) loadCampaign(id);
+});
+    
