@@ -19,13 +19,21 @@ a {
   color: inherit;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 .container {
   width: min(1120px, 92%);
   margin: auto;
 }
 
+
 /* =========================
-   HEADER / NAVIGATION
+   HEADER
 ========================= */
 
 header {
@@ -48,7 +56,6 @@ header {
   font-size: 24px;
   font-weight: 800;
   color: #159447;
-  white-space: nowrap;
 }
 
 .brand span {
@@ -64,19 +71,13 @@ header {
 #auth-area {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
-#auth-area > a {
-  white-space: nowrap;
-}
 
-.account-link {
-  color: #159447 !important;
-  font-weight: 750;
-}
-
-/* Buttons */
+/* =========================
+   BUTTONS
+========================= */
 
 .btn {
   display: inline-block;
@@ -87,21 +88,231 @@ header {
   padding: 12px 19px;
   font-weight: 750;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .btn:hover {
-  background: #117c3b;
-}
-
-button.btn {
-  font-family: inherit;
+  background: #117d3b;
 }
 
 .large {
   padding: 15px 22px;
   font-size: 16px;
 }
+
+.full {
+  width: 100%;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 16px;
+}
+
+
+/* =========================
+   PROFILE BUTTON
+========================= */
+
+.profile-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #dfe5e1;
+  background: #fff;
+  color: #242424;
+  border-radius: 999px;
+  padding: 7px 13px 7px 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-button:hover {
+  border-color: #159447;
+  color: #159447;
+}
+
+.profile-button-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e2f2e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+
+/* =========================
+   PROFILE SIDEBAR
+========================= */
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  z-index: 80;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.sidebar-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 360px;
+  max-width: 90vw;
+  height: 100vh;
+  background: #fff;
+  z-index: 90;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: -12px 0 35px rgba(0, 0, 0, 0.12);
+
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+}
+
+.profile-sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar-close {
+  position: absolute;
+  top: 16px;
+  right: 17px;
+
+  width: 38px;
+  height: 38px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: #f3f5f4;
+  color: #555;
+
+  font-size: 27px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.sidebar-close:hover {
+  background: #e7ece9;
+}
+
+.profile-header {
+  padding: 48px 28px 25px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #e2f2e8;
+  font-size: 28px;
+
+  margin-bottom: 15px;
+}
+
+.profile-header h2 {
+  margin: 0 0 4px;
+  font-size: 21px;
+}
+
+.profile-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #eeeeee;
+  margin: 0 28px;
+}
+
+.sidebar-menu {
+  padding: 18px 16px;
+}
+
+.sidebar-menu a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px 14px;
+  border-radius: 8px;
+
+  font-weight: 650;
+  color: #333;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sidebar-menu a span {
+  width: 25px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-menu a:hover {
+  background: #f1f8f3;
+  color: #159447;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 20px 16px 28px;
+  border-top: 1px solid #eeeeee;
+}
+
+.sidebar-signout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px 14px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #b42318;
+
+  font-weight: 700;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.sidebar-signout:hover {
+  background: #fff3f2;
+}
+
+.sidebar-signout span {
+  width: 25px;
+  text-align: center;
+}
+
 
 /* =========================
    HERO
@@ -169,10 +380,6 @@ button.btn {
   margin-top: 27px;
 }
 
-/* =========================
-   HERO IMAGE
-========================= */
-
 .hero-visual {
   position: relative;
 }
@@ -180,12 +387,7 @@ button.btn {
 .hero-photo {
   height: 410px;
   border-radius: 16px;
-  background:
-    linear-gradient(
-      135deg,
-      #d9eee1,
-      #b4d7c1
-    );
+  background: linear-gradient(135deg, #d9eee1, #b4d7c1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -223,16 +425,33 @@ button.btn {
   color: #777;
 }
 
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.bar {
+  height: 8px;
+  background: #e8e8e8;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: #159447;
+  border-radius: 99px;
+}
+
+
 /* =========================
    SECTIONS
 ========================= */
 
 .section {
   padding: 75px 0;
-}
-
-.muted-bg {
-  background: #f7faf8;
 }
 
 .heading-row {
@@ -257,8 +476,9 @@ button.btn {
   font: inherit;
 }
 
+
 /* =========================
-   CAMPAIGN CARDS
+   CAMPAIGN GRID
 ========================= */
 
 .grid {
@@ -285,14 +505,7 @@ button.btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    linear-gradient(
-      135deg,
-      #e3f2e8,
-      #c8e4d1
-    );
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(135deg, #e3f2e8, #c8e4d1);
   font-weight: 800;
   color: #3c674c;
 }
@@ -315,28 +528,14 @@ button.btn {
   color: #777;
 }
 
-/* =========================
-   PROGRESS BAR
-========================= */
-
-.bar {
-  height: 8px;
-  background: #e8e8e8;
-  border-radius: 99px;
-  overflow: hidden;
-  margin: 12px 0;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  background: #159447;
-  border-radius: 99px;
-}
 
 /* =========================
    HOW IT WORKS
 ========================= */
+
+.muted-bg {
+  background: #f7faf8;
+}
 
 .center {
   text-align: center;
@@ -369,6 +568,7 @@ button.btn {
   color: #777;
 }
 
+
 /* =========================
    FOOTER
 ========================= */
@@ -383,6 +583,7 @@ button.btn {
 .foot b {
   color: #159447;
 }
+
 
 /* =========================
    CAMPAIGN PAGE
@@ -402,14 +603,7 @@ button.btn {
 .campaign-image {
   height: 390px;
   border-radius: 14px;
-  background:
-    linear-gradient(
-      135deg,
-      #d9eee1,
-      #b4d7c1
-    );
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(135deg, #d9eee1, #b4d7c1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -430,10 +624,6 @@ button.btn {
   white-space: pre-line;
 }
 
-/* =========================
-   DONATION BOX
-========================= */
-
 .donate-box {
   height: max-content;
   position: sticky;
@@ -453,33 +643,9 @@ button.btn {
   color: #777;
 }
 
-.full {
-  width: 100%;
-  text-align: center;
-  margin-top: 15px;
-  font-size: 16px;
-}
-
-.outline {
-  padding: 12px;
-  border: 1px solid #159447;
-  border-radius: 7px;
-  background: #fff;
-  color: #159447;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.note {
-  border-top: 1px solid #eee;
-  margin-top: 20px;
-  padding-top: 15px;
-  font-size: 12px;
-  color: #777;
-}
 
 /* =========================
-   CREATE FORM
+   FORMS
 ========================= */
 
 .narrow {
@@ -516,8 +682,9 @@ button.btn {
   resize: vertical;
 }
 
+
 /* =========================
-   DONATION MODAL
+   MODAL
 ========================= */
 
 .modal {
@@ -567,11 +734,6 @@ button.btn {
   cursor: pointer;
 }
 
-.amounts button:hover {
-  border-color: #159447;
-  color: #159447;
-}
-
 .modal-card input {
   width: 100%;
   padding: 13px;
@@ -587,6 +749,144 @@ button.btn {
   text-align: center;
 }
 
+
+/* =========================
+   ACCOUNT PAGE
+========================= */
+
+.account-page {
+  padding: 65px 0;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.account-page h1 {
+  font-size: 42px;
+  line-height: 1.12;
+}
+
+.account-points {
+  margin-top: 30px;
+  display: grid;
+  gap: 12px;
+  color: #555;
+}
+
+.account-card {
+  margin-top: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 25px;
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  padding: 12px 15px;
+  font-weight: 750;
+  color: #777;
+  cursor: pointer;
+}
+
+.tab.active {
+  color: #159447;
+  border-bottom: 2px solid #159447;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard-page {
+  padding: 55px 0 80px;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+  font-size: 40px;
+  margin: 8px 0;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dashboard-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 25px;
+  background: #fff;
+  box-shadow: 0 8px 25px #0000000a;
+}
+
+.dashboard-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.dashboard-card h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.dashboard-card p {
+  color: #777;
+}
+
+.dashboard-number {
+  font-size: 30px !important;
+  font-weight: 800;
+  color: #159447 !important;
+  margin-bottom: 0;
+}
+
+.dashboard-info {
+  margin-top: 30px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.dashboard-info h2 {
+  margin-top: 0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+}
+
+.info-row span {
+  color: #777;
+}
+
+
 /* =========================
    MOBILE
 ========================= */
@@ -594,50 +894,31 @@ button.btn {
 @media (max-width: 800px) {
 
   header {
-    height: auto;
-    min-height: 72px;
-  }
-
-  .nav {
-    min-height: 72px;
-    padding: 12px 0;
-    align-items: center;
-  }
-
-  .brand {
-    font-size: 20px;
+    height: 66px;
   }
 
   .nav nav {
     gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
   }
 
-  /* Keep navigation links visible */
-  .nav nav > a {
-    display: inline-block;
+  .nav nav > a:not(.btn) {
+    display: none;
   }
 
   #auth-area {
-    display: flex;
-    align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
   }
 
-  #auth-area > a {
-    display: inline-block;
+  #auth-area > a:first-child {
+    display: inline-flex;
   }
 
-  #auth-area .btn {
-    padding: 9px 12px;
-    font-size: 13px;
+  .profile-button {
+    padding: 6px 10px 6px 8px;
   }
 
-  .nav nav > a {
-    font-size: 13px;
+  .profile-button span:last-child {
+    display: none;
   }
 
   .hero {
@@ -645,7 +926,8 @@ button.btn {
   }
 
   .hero-inner,
-  .campaign-layout {
+  .campaign-layout,
+  .account-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -663,7 +945,8 @@ button.btn {
   }
 
   .grid,
-  .steps {
+  .steps,
+  .dashboard-grid {
     grid-template-columns: 1fr;
   }
 
@@ -692,65 +975,23 @@ button.btn {
     display: block;
     margin-top: 5px;
   }
-}
 
-/* =========================
-   VERY SMALL PHONES
-========================= */
+  .profile-sidebar {
+    width: 340px;
+  }
 
-@media (max-width: 500px) {
-
-  .nav {
+  .dashboard-header {
     align-items: flex-start;
+    flex-direction: column;
   }
 
-  .nav nav {
-    gap: 7px;
-  }
-
-  .nav nav > a {
-    font-size: 12px;
-  }
-
-  #auth-area {
-    gap: 6px;
-  }
-
-  #auth-area .btn {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-
-  .hero h1 {
+  .account-page h1 {
     font-size: 34px;
   }
 
-  .hero-copy > p:not(.pill) {
-    font-size: 17px;
-  }
-
-  .actions {
-    flex-direction: column;
+  .info-row {
     align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
   }
-
-  .floating-card {
-    position: relative;
-    left: 0;
-    bottom: auto;
-    width: 100%;
-    margin-top: -40px;
   }
-
-  .section {
-    padding: 55px 0;
-  }
-
-  .campaign-image {
-    height: 280px;
-  }
-
-  .amounts {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
