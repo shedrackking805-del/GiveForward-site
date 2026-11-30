@@ -56,15 +56,12 @@ function save() {
   );
 }
 
-
 function fmt(number) {
   return "$" +
     Number(number).toLocaleString("en-US");
 }
 
-
 function card(c) {
-
   const percentage =
     Math.min(
       100,
@@ -130,9 +127,7 @@ function card(c) {
   `;
 }
 
-
 function render(list = campaigns) {
-
   const element =
     document.getElementById("campaigns");
 
@@ -144,9 +139,7 @@ function render(list = campaigns) {
       : "<p>No fundraisers found.</p>";
 }
 
-
 function setText(id, text) {
-
   const element =
     document.getElementById(id);
 
@@ -161,7 +154,6 @@ function setText(id, text) {
 ========================= */
 
 function loadCampaign(id) {
-
   const campaign =
     campaigns.find(
       c =>
@@ -169,17 +161,11 @@ function loadCampaign(id) {
     );
 
   if (!campaign) {
-
-    setText(
-      "title",
-      "Fundraiser not found"
-    );
-
+    setText("title", "Fundraiser not found");
     setText(
       "story",
       "This fundraiser could not be found."
     );
-
     return;
   }
 
@@ -187,30 +173,13 @@ function loadCampaign(id) {
     campaign.title +
     " — GiveForward";
 
-  setText(
-    "title",
-    campaign.title
-  );
-
-  setText(
-    "category",
-    campaign.category
-  );
-
-  setText(
-    "story",
-    campaign.story
-  );
-
-  setText(
-    "raised",
-    fmt(campaign.raised)
-  );
-
+  setText("title", campaign.title);
+  setText("category", campaign.category);
+  setText("story", campaign.story);
+  setText("raised", fmt(campaign.raised));
   setText(
     "goal",
-    " raised of " +
-    fmt(campaign.goal)
+    " raised of " + fmt(campaign.goal)
   );
 
   setText(
@@ -236,14 +205,12 @@ function loadCampaign(id) {
   }
 
   if (campaign.image) {
-
     const image =
       document.getElementById(
         "campaign-image"
       );
 
     if (image) {
-
       image.style.backgroundImage =
         `url("${campaign.image}")`;
 
@@ -265,9 +232,7 @@ function loadCampaign(id) {
 
 let selected = 25;
 
-
 function openDonate() {
-
   const modal =
     document.getElementById("modal");
 
@@ -276,9 +241,7 @@ function openDonate() {
   }
 }
 
-
 function closeDonate() {
-
   const modal =
     document.getElementById("modal");
 
@@ -287,9 +250,7 @@ function closeDonate() {
   }
 }
 
-
 function pick(amount) {
-
   selected = amount;
 
   const custom =
@@ -300,34 +261,78 @@ function pick(amount) {
   }
 }
 
-
 function share() {
-
   navigator.clipboard
     .writeText(window.location.href)
     .then(() => {
-
       alert("Campaign link copied!");
-
     })
     .catch(() => {
-
       alert(
         "Copy the page URL to share this fundraiser."
       );
-
     });
 }
 
 
 /* =========================
-   AUTHENTICATION
+   PROFILE SIDEBAR
+========================= */
+
+function openProfileSidebar() {
+  const sidebar =
+    document.getElementById(
+      "profile-sidebar"
+    );
+
+  const overlay =
+    document.getElementById(
+      "sidebar-overlay"
+    );
+
+  if (!sidebar || !overlay) return;
+
+  sidebar.classList.add("open");
+  overlay.classList.add("open");
+
+  sidebar.setAttribute(
+    "aria-hidden",
+    "false"
+  );
+}
+
+function closeProfileSidebar() {
+  const sidebar =
+    document.getElementById(
+      "profile-sidebar"
+    );
+
+  const overlay =
+    document.getElementById(
+      "sidebar-overlay"
+    );
+
+  if (!sidebar || !overlay) return;
+
+  sidebar.classList.remove("open");
+  overlay.classList.remove("open");
+
+  sidebar.setAttribute(
+    "aria-hidden",
+    "true"
+  );
+}
+
+
+/* =========================
+   AUTH AREA
 ========================= */
 
 async function updateAuthArea() {
-
   const authArea =
-    document.getElementById("auth-area");
+    document.getElementById(
+      "auth-area"
+    );
 
   if (!authArea) return;
 
@@ -346,92 +351,119 @@ async function updateAuthArea() {
         "Session check failed:",
         error
       );
+
       return;
     }
 
 
-    /* USER IS NOT LOGGED IN */
+    /* =========================
+       LOGGED OUT
+    ========================= */
 
-    if (!session || !session.user) {
+    if (
+      !session ||
+      !session.user
+    ) {
 
       authArea.innerHTML = `
+
         <a href="account.html">
           Sign in
         </a>
 
-        <a href="create.html" class="btn">
+        <a
+          href="create.html"
+          class="btn"
+        >
           Start a fundraiser
         </a>
+
       `;
 
       return;
     }
 
 
-    /* USER IS LOGGED IN */
+    /* =========================
+       LOGGED IN
+    ========================= */
 
     const user =
       session.user;
 
     const email =
-      user.email || "Account";
+      user.email ||
+      "Account";
+
+    const name =
+      user.user_metadata?.full_name ||
+      email.split("@")[0] ||
+      "Your Account";
 
 
     authArea.innerHTML = `
-      <a href="account.html" class="account-link">
-        ${email}
-      </a>
 
       <button
-        id="signout-btn"
-        class="btn"
+        id="profile-button"
+        class="profile-button"
         type="button"
+        aria-label="Open profile menu"
       >
-        Sign out
+
+        <span class="profile-button-avatar">
+          👤
+        </span>
+
+        <span>
+          Profile
+        </span>
+
       </button>
+
+      <a
+        href="create.html"
+        class="btn"
+      >
+        Start a fundraiser
+      </a>
+
     `;
 
 
-    const signout =
+    /* Put user information into sidebar */
+
+    const sidebarName =
       document.getElementById(
-        "signout-btn"
+        "sidebar-name"
       );
 
+    const sidebarEmail =
+      document.getElementById(
+        "sidebar-email"
+      );
 
-    if (signout) {
+    if (sidebarName) {
+      sidebarName.textContent =
+        "Welcome, " + name;
+    }
 
-      signout.addEventListener(
+    if (sidebarEmail) {
+      sidebarEmail.textContent =
+        email;
+    }
+
+
+    /* Profile button */
+
+    const profileButton =
+      document.getElementById(
+        "profile-button"
+      );
+
+    if (profileButton) {
+      profileButton.addEventListener(
         "click",
-        async () => {
-
-          signout.disabled = true;
-          signout.textContent = "Signing out...";
-
-          const {
-            error
-          } =
-            await supabase.auth.signOut();
-
-          if (error) {
-
-            console.error(
-              "Sign out error:",
-              error
-            );
-
-            alert(
-              "Unable to sign out right now."
-            );
-
-            signout.disabled = false;
-            signout.textContent = "Sign out";
-
-            return;
-          }
-
-          window.location.href =
-            "index.html";
-        }
+        openProfileSidebar
       );
     }
 
@@ -447,7 +479,93 @@ async function updateAuthArea() {
 
 
 /* =========================
-   WATCH AUTH STATE
+   SIDEBAR EVENTS
+========================= */
+
+function setupSidebar() {
+
+  const closeButton =
+    document.getElementById(
+      "close-sidebar"
+    );
+
+  const overlay =
+    document.getElementById(
+      "sidebar-overlay"
+    );
+
+  const signoutButton =
+    document.getElementById(
+      "sidebar-signout"
+    );
+
+
+  if (closeButton) {
+    closeButton.addEventListener(
+      "click",
+      closeProfileSidebar
+    );
+  }
+
+
+  if (overlay) {
+    overlay.addEventListener(
+      "click",
+      closeProfileSidebar
+    );
+  }
+
+
+  /* Sign out */
+
+  if (signoutButton) {
+
+    signoutButton.addEventListener(
+      "click",
+      async function () {
+
+        signoutButton.disabled =
+          true;
+
+        signoutButton.textContent =
+          "Signing out...";
+
+        const {
+          error
+        } =
+          await supabase.auth.signOut();
+
+        if (error) {
+
+          console.error(
+            "Sign out error:",
+            error
+          );
+
+          alert(
+            "Unable to sign out right now."
+          );
+
+          signoutButton.disabled =
+            false;
+
+          signoutButton.innerHTML =
+            "<span>↪</span> Sign out";
+
+          return;
+        }
+
+        window.location.href =
+          "index.html";
+
+      }
+    );
+  }
+}
+
+
+/* =========================
+   AUTH STATE LISTENER
 ========================= */
 
 function watchAuthState() {
@@ -459,16 +577,18 @@ function watchAuthState() {
     return;
   }
 
-
   supabase.auth.onAuthStateChange(
-    async (event, session) => {
+    function (
+      event,
+      session
+    ) {
 
       console.log(
         "Auth event:",
         event
       );
 
-      await updateAuthArea();
+      updateAuthArea();
 
     }
   );
@@ -481,29 +601,31 @@ function watchAuthState() {
 
 document.addEventListener(
   "DOMContentLoaded",
-  async () => {
+  async function () {
 
     render();
 
+    setupSidebar();
 
-    /* Check existing session */
     await updateAuthArea();
 
-
-    /* Keep navigation synchronized */
     watchAuthState();
 
 
-    /* SEARCH */
+    /* =========================
+       SEARCH
+    ========================= */
 
     const search =
-      document.getElementById("search");
+      document.getElementById(
+        "search"
+      );
 
     if (search) {
 
       search.addEventListener(
         "input",
-        () => {
+        function () {
 
           const query =
             search.value
@@ -526,19 +648,24 @@ document.addEventListener(
 
         }
       );
+
     }
 
 
-    /* CREATE CAMPAIGN */
+    /* =========================
+       CREATE CAMPAIGN
+    ========================= */
 
     const form =
-      document.getElementById("form");
+      document.getElementById(
+        "form"
+      );
 
     if (form) {
 
       form.addEventListener(
         "submit",
-        event => {
+        function (event) {
 
           event.preventDefault();
 
@@ -586,10 +713,13 @@ document.addEventListener(
 
         }
       );
+
     }
 
 
-    /* CAMPAIGN ID */
+    /* =========================
+       CAMPAIGN ID
+    ========================= */
 
     const id =
       new URLSearchParams(
