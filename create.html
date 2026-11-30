@@ -1,147 +1,553 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Start a fundraiser — GiveForward</title>
-<link rel="stylesheet" href="style.css">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<title>Account - GiveForward</title>
+
+<link
+  rel="stylesheet"
+  href="style.css"
+>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
 </head>
+
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a href="index.html" class="brand"><span>♥</span> GiveForward</a>
 
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="account.html">Account</a>
-    </nav>
-  </div>
+<header>
+
+<div class="container nav">
+
+<a
+  href="index.html"
+  class="brand"
+>
+<span>♥</span> GiveForward
+</a>
+
+
+<nav>
+
+<a href="index.html">
+Home
+</a>
+
+<a
+  href="create.html"
+  class="btn"
+>
+Start a fundraiser
+</a>
+
+</nav>
+
+</div>
+
 </header>
 
-<main class="create">
-  <div class="container narrow">
 
-    <div class="kicker">Start fundraising</div>
 
-    <h1>Create your fundraiser</h1>
+<main class="account-page">
 
-    <p class="muted-text">
-      Give people a clear reason to care, explain your story and make your
-      goal easy to understand.
-    </p>
+<div class="container account-grid">
 
-    <div id="authMessage" class="tiny" style="margin-top:20px;">
-      Checking your account...
-    </div>
 
-    <form id="form" class="form-card" style="display:none;">
+<section>
 
-      <label>
-        Fundraiser title
-        <input
-          name="title"
-          required
-          placeholder="e.g. Help with medical expenses"
-        >
-      </label>
+<div class="kicker">
+Your GiveForward account
+</div>
 
-      <label>
-        Category
-        <select name="category">
-          <option>Medical</option>
-          <option>Education</option>
-          <option>Emergency</option>
-          <option>Community</option>
-          <option>Other</option>
-        </select>
-      </label>
 
-      <label>
-        Fundraising goal
-        <input
-          name="goal"
-          type="number"
-          min="1"
-          required
-          placeholder="10000"
-        >
-      </label>
+<h1>
+Manage your fundraisers in one place.
+</h1>
 
-      <label>
-        Your story
-        <textarea
-          name="story"
-          rows="8"
-          required
-          placeholder="Tell your story..."
-        ></textarea>
-      </label>
 
-      <label>
-        Cover image URL
-        <input
-          name="image"
-          placeholder="Optional image URL"
-        >
-      </label>
+<p class="muted-text">
+Create an account to start fundraisers and
+keep track of your campaigns.
+</p>
 
-      <button class="btn large" type="submit">
-        Create fundraiser
-      </button>
 
-    </form>
-  </div>
+<div class="account-points">
+
+<div>
+✓ Create and manage fundraisers
+</div>
+
+<div>
+✓ Track campaign progress
+</div>
+
+<div>
+✓ Keep your fundraiser details organized
+</div>
+
+<div>
+✓ Make and receive support through secure payment processing
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="form-card account-card">
+
+<div class="tabs">
+
+<button
+class="tab active"
+id="loginTab"
+type="button"
+>
+Sign in
+</button>
+
+
+<button
+class="tab"
+id="signupTab"
+type="button"
+>
+Create account
+</button>
+
+</div>
+
+
+
+<form id="authForm">
+
+
+<label
+id="nameField"
+class="hidden"
+>
+
+Full name
+
+<input
+type="text"
+id="name"
+autocomplete="name"
+placeholder="Your name"
+>
+
+</label>
+
+
+
+<label>
+
+Email address
+
+<input
+type="email"
+id="email"
+required
+autocomplete="email"
+placeholder="you@example.com"
+>
+
+</label>
+
+
+
+<label>
+
+Password
+
+<input
+type="password"
+id="password"
+required
+minlength="6"
+autocomplete="current-password"
+placeholder="At least 6 characters"
+>
+
+</label>
+
+
+
+<button
+class="btn large full"
+type="submit"
+id="submitButton"
+>
+Sign in
+</button>
+
+
+<p
+id="message"
+class="tiny"
+></p>
+
+</form>
+
+</section>
+
+</div>
+
 </main>
 
-<script src="supabase.js"></script>
-<script src="app.js"></script>
+
 
 <script>
-document.addEventListener("DOMContentLoaded", async function () {
 
-  const authMessage = document.getElementById("authMessage");
-  const form = document.getElementById("form");
+document.addEventListener(
+  "DOMContentLoaded",
+  function () {
 
-  try {
+    /*
+     * Use the ONE client created by supabase.js.
+     */
 
-    const {
-      data: { session },
-      error
-    } = await supabase.auth.getSession();
+    const client =
+      window.supabaseClient;
 
-    if (error) {
-      console.error("Session check failed:", error);
-      authMessage.textContent =
-        "Unable to verify your account.";
+
+    if (!client) {
+
+      console.error(
+        "GiveForward Supabase client was not created."
+      );
+
+      document.getElementById(
+        "message"
+      ).textContent =
+        "Unable to connect to the account service.";
+
       return;
+
     }
 
-    if (!session || !session.user) {
-      authMessage.innerHTML = `
-        You need to
-        <a href="account.html" style="color:#159447;font-weight:750;">
-          sign in
-        </a>
-        before creating a fundraiser.
-      `;
-      return;
-    }
 
-    authMessage.textContent =
-      "You're signed in and ready to create your fundraiser.";
+    let mode = "login";
 
-    form.style.display = "block";
 
-  } catch (error) {
-    console.error("Authentication check error:", error);
-    authMessage.textContent =
-      "Unable to verify your account.";
+    const loginTab =
+      document.getElementById(
+        "loginTab"
+      );
+
+    const signupTab =
+      document.getElementById(
+        "signupTab"
+      );
+
+    const nameField =
+      document.getElementById(
+        "nameField"
+      );
+
+    const submitButton =
+      document.getElementById(
+        "submitButton"
+      );
+
+    const message =
+      document.getElementById(
+        "message"
+      );
+
+
+    /*
+     * LOGIN TAB
+     */
+
+    loginTab.addEventListener(
+      "click",
+      function () {
+
+        mode = "login";
+
+        nameField.classList.add(
+          "hidden"
+        );
+
+        submitButton.textContent =
+          "Sign in";
+
+        loginTab.classList.add(
+          "active"
+        );
+
+        signupTab.classList.remove(
+          "active"
+        );
+
+        message.textContent = "";
+
+      }
+    );
+
+
+    /*
+     * SIGNUP TAB
+     */
+
+    signupTab.addEventListener(
+      "click",
+      function () {
+
+        mode = "signup";
+
+        nameField.classList.remove(
+          "hidden"
+        );
+
+        submitButton.textContent =
+          "Create account";
+
+        signupTab.classList.add(
+          "active"
+        );
+
+        loginTab.classList.remove(
+          "active"
+        );
+
+        message.textContent = "";
+
+      }
+    );
+
+
+    /*
+     * FORM SUBMISSION
+     */
+
+    document
+      .getElementById("authForm")
+      .addEventListener(
+        "submit",
+        async function (event) {
+
+          event.preventDefault();
+
+
+          const email =
+            document
+              .getElementById("email")
+              .value
+              .trim();
+
+
+          const password =
+            document
+              .getElementById("password")
+              .value;
+
+
+          const name =
+            document
+              .getElementById("name")
+              .value
+              .trim();
+
+
+          if (!email) {
+
+            message.textContent =
+              "Please enter your email address.";
+
+            return;
+
+          }
+
+
+          if (!password) {
+
+            message.textContent =
+              "Please enter your password.";
+
+            return;
+
+          }
+
+
+          submitButton.disabled =
+            true;
+
+          message.textContent =
+            "Please wait...";
+
+
+          try {
+
+            /*
+             * CREATE ACCOUNT
+             */
+
+            if (mode === "signup") {
+
+              const {
+                data,
+                error
+              } =
+                await client.auth.signUp({
+
+                  email:
+                    email,
+
+                  password:
+                    password,
+
+                  options: {
+
+                    data: {
+                      full_name:
+                        name
+                    },
+
+                    emailRedirectTo:
+                      "https://shedrackking805-del.github.io/GiveForward-site/"
+
+                  }
+
+                });
+
+
+              if (error) {
+                throw error;
+              }
+
+
+              if (
+                data &&
+                data.session &&
+                data.session.user
+              ) {
+
+                message.textContent =
+                  "Account created successfully!";
+
+
+                setTimeout(
+                  function () {
+
+                    window.location.href =
+                      "dashboard.html";
+
+                  },
+                  700
+                );
+
+              } else {
+
+                message.textContent =
+                  "Account created. Check your email to confirm your account.";
+
+              }
+
+
+              return;
+
+            }
+
+
+            /*
+             * SIGN IN
+             */
+
+            const {
+              data,
+              error
+            } =
+              await client.auth.signInWithPassword({
+
+                email:
+                  email,
+
+                password:
+                  password
+
+              });
+
+
+            if (error) {
+              throw error;
+            }
+
+
+            if (
+              !data ||
+              !data.session ||
+              !data.session.user
+            ) {
+
+              throw new Error(
+                "Sign in completed, but no active session was created."
+              );
+
+            }
+
+
+            message.textContent =
+              "Signed in successfully!";
+
+
+            setTimeout(
+              function () {
+
+                window.location.href =
+                  "dashboard.html";
+
+              },
+              700
+            );
+
+          }
+
+
+          catch (error) {
+
+            console.error(
+              "GiveForward authentication error:",
+              error
+            );
+
+            message.textContent =
+              error.message ||
+              "Unable to complete authentication.";
+
+          }
+
+
+          finally {
+
+            submitButton.disabled =
+              false;
+
+          }
+
+        }
+      );
+
   }
-});
+);
+
 </script>
 
+
 </body>
-</html>
+
+  </html>
