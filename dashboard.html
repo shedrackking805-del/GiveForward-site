@@ -1,195 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My Account - GiveForward</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organizer Dashboard — GiveFarward</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Give<span>Farward</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Explore</a>
+        <a href="create.html">Start a Campaign</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="account.html" class="btn btn-outline">Account</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <div class="container nav">
-    <a href="index.html" class="brand"><span>♥</span> GiveForward</a>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="create.html">Start a fundraiser</a>
-    </nav>
-  </div>
-</header>
-
-<main class="dashboard-page">
-  <div class="container">
-
-    <section class="dashboard-header">
+  <main class="container dashboard-page">
+    <div class="dashboard-header">
       <div>
-        <div class="kicker">Your account</div>
-
-        <h1 id="welcome">Welcome back</h1>
-
-        <p class="muted-text" id="userEmail">
-          Loading account...
-        </p>
+        <h1>Organizer Dashboard</h1>
+        <p id="user-greeting">Manage your campaigns and payout withdrawals on GiveFarward.</p>
       </div>
+      <div class="dashboard-actions">
+        <button id="withdraw-btn" class="btn btn-outline">Request Withdrawal</button>
+        <a href="create.html" class="btn btn-primary">+ New Campaign</a>
+      </div>
+    </div>
 
-      <button class="btn" id="signOutButton" type="button">
-        Sign out
-      </button>
+    <div class="stats-grid">
+      <div class="card stat-card">
+        <span>Total Raised</span>
+        <h2 id="total-raised">₦0</h2>
+      </div>
+      <div class="card stat-card">
+        <span>Active Campaigns</span>
+        <h2 id="active-campaigns-count">0</h2>
+      </div>
+      <div class="card stat-card">
+        <span>Total Donations</span>
+        <h2 id="total-donors">0</h2>
+      </div>
+    </div>
+
+    <section id="withdraw-form" class="card withdraw-card" style="display:none; margin-top: 1.5rem;">
+      <h3>Request Payout Withdrawal</h3>
+      <p>Funds are settled to verified Nigerian bank accounts within 24–48 business hours.</p>
+      <form id="payout-request-form">
+        <label for="withdraw-campaign">Select Campaign</label>
+        <select id="withdraw-campaign" required></select>
+
+        <label for="withdraw-amount">Amount to Withdraw (NGN)</label>
+        <input type="number" id="withdraw-amount" min="1000" placeholder="e.g. 50000" required />
+
+        <label for="bank-name">Bank Name</label>
+        <input type="text" id="bank-name" placeholder="e.g. GTBank, Access Bank, Zenith Bank" required />
+
+        <label for="account-number">10-Digit Account Number (NUBAN)</label>
+        <input type="text" id="account-number" pattern="\d{10}" maxlength="10" placeholder="0123456789" required />
+
+        <label for="account-name">Account Holder Name</label>
+        <input type="text" id="account-name" placeholder="Full legal name on bank account" required />
+
+        <button type="submit" id="payout-submit-btn" class="btn btn-primary">Submit Withdrawal Request</button>
+      </form>
+      <p id="withdraw-status" style="margin-top: 0.75rem;"></p>
     </section>
 
-    <section class="dashboard-grid">
-
-      <div class="dashboard-card" id="fundraisers">
-        <div class="dashboard-icon">📋</div>
-
-        <h2>My Fundraisers</h2>
-
-        <p>
-          View and manage the fundraisers you create.
-        </p>
-
-        <a href="#fundraisers-list" class="btn outline">
-          View fundraisers
-        </a>
+    <section class="my-campaigns-section" style="margin-top: 2rem;">
+      <h2>Your Campaigns</h2>
+      <div id="my-campaigns-list" class="campaigns-grid">
+        <p>Loading your campaigns...</p>
       </div>
-
-      <div class="dashboard-card">
-        <div class="dashboard-icon">➕</div>
-
-        <h2>Start a Fundraiser</h2>
-
-        <p>
-          Create a fundraiser and share your story with others.
-        </p>
-
-        <a href="create.html" class="btn">
-          Create fundraiser
-        </a>
-      </div>
-
-      <div class="dashboard-card" id="funds">
-        <div class="dashboard-icon">💰</div>
-
-        <h2>Funds Raised</h2>
-
-        <p class="dashboard-number">$0</p>
-
-        <span class="tiny">
-          Your total funds raised
-        </span>
-      </div>
-
     </section>
+  </main>
 
-    <section class="dashboard-info" id="fundraisers-list">
-      <h2>My Fundraisers</h2>
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 GiveFarward. Built to empower communities across Nigeria.</p>
+    </div>
+  </footer>
 
-      <p class="muted-text">
-        Your fundraiser list will appear here as the fundraiser database
-        is connected to your account.
-      </p>
-    </section>
+  <script src="supabase.js"></script>
+  <script>
+    let userCampaigns = [];
+    let currentUser = null;
 
-    <section class="dashboard-info" id="settings">
-      <h2>Account Settings</h2>
-
-      <div class="info-row">
-        <span>Email</span>
-        <strong id="emailInfo">Loading...</strong>
-      </div>
-
-      <div class="info-row">
-        <span>Account status</span>
-        <strong id="accountStatus">Checking...</strong>
-      </div>
-
-    </section>
-
-  </div>
-</main>
-
-<script src="supabase.js"></script>
-
-<script>
-async function loadAccount() {
-  try {
-
-    const {
-      data: { session },
-      error
-    } = await supabase.auth.getSession();
-
-    if (error) {
-      console.error("Session error:", error);
-      window.location.href = "account.html";
-      return;
+    function formatNaira(val) {
+      return "₦" + Number(val || 0).toLocaleString("en-NG");
     }
 
-    if (!session || !session.user) {
-      window.location.href = "account.html";
-      return;
+    async function loadDashboard() {
+      if (!window.supabaseClient) return;
+      const { data: authData } = await window.supabaseClient.auth.getUser();
+      currentUser = authData?.user;
+
+      if (!currentUser) {
+        window.location.href = "account.html";
+        return;
+      }
+
+      document.getElementById("user-greeting").textContent = `Welcome back, ${currentUser.email}`;
+
+      const { data, error } = await window.supabaseClient
+        .from("campaigns")
+        .select("*")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        document.getElementById("my-campaigns-list").innerHTML = `<p>Error loading campaigns: ${error.message}</p>`;
+        return;
+      }
+
+      userCampaigns = data || [];
+      const totalRaised = userCampaigns.reduce((sum, c) => sum + Number(c.raised || 0), 0);
+      const totalDonors = userCampaigns.reduce((sum, c) => sum + Number(c.donors_count || 0), 0);
+
+      document.getElementById("total-raised").textContent = formatNaira(totalRaised);
+      document.getElementById("active-campaigns-count").textContent = userCampaigns.length;
+      document.getElementById("total-donors").textContent = totalDonors;
+
+      const select = document.getElementById("withdraw-campaign");
+      select.innerHTML = userCampaigns.map(c =>
+        `<option value="${c.id}" data-raised="${c.raised || 0}">${c.title} (Available: ${formatNaira(c.raised || 0)})</option>`
+      ).join("");
+
+      const list = document.getElementById("my-campaigns-list");
+      if (userCampaigns.length === 0) {
+        list.innerHTML = `<p>You haven't created any campaigns yet. <a href="create.html">Start your first campaign</a>.</p>`;
+        return;
+      }
+
+      list.innerHTML = userCampaigns.map(c => {
+        const pct = Math.min(100, Math.round((Number(c.raised || 0) / Number(c.goal || 1)) * 100));
+        return `
+          <article class="card campaign-card">
+            <div class="card-body">
+              <span class="badge">${c.category || "General"}</span>
+              <h3><a href="campaign.html?id=${encodeURIComponent(c.id)}">${c.title}</a></h3>
+              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <p><strong>${formatNaira(c.raised)}</strong> raised of ${formatNaira(c.goal)} (${pct}%)</p>
+              <a href="campaign.html?id=${encodeURIComponent(c.id)}" class="btn btn-outline btn-block">View Campaign</a>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    const user = session.user;
-    const email = user.email || "";
+    document.getElementById("withdraw-btn").addEventListener("click", () => {
+      const box = document.getElementById("withdraw-form");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
 
-    document.getElementById("userEmail").textContent = email;
-    document.getElementById("emailInfo").textContent = email;
+    document.getElementById("payout-request-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("withdraw-status");
+      const submitBtn = document.getElementById("payout-submit-btn");
 
-    const name =
-      user.user_metadata?.full_name ||
-      email.split("@")[0] ||
-      "there";
+      const campaignId = document.getElementById("withdraw-campaign").value;
+      const amount = Number(document.getElementById("withdraw-amount").value);
+      const bankName = document.getElementById("bank-name").value.trim();
+      const accountNumber = document.getElementById("account-number").value.trim();
+      const accountName = document.getElementById("account-name").value.trim();
 
-    document.getElementById("welcome").textContent =
-      "Welcome back, " + name;
+      const selected = userCampaigns.find(c => String(c.id) === String(campaignId));
+      const available = selected ? Number(selected.raised || 0) : 0;
 
-    document.getElementById("accountStatus").textContent =
-      user.email_confirmed_at
-        ? "Verified ✓"
-        : "Email confirmation pending";
+      if (amount > available) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = `Requested amount (${formatNaira(amount)}) exceeds available balance (${formatNaira(available)}).`;
+        return;
+      }
 
-  } catch (error) {
-    console.error("Account loading error:", error);
-    window.location.href = "account.html";
-  }
-}
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
 
-document.getElementById("signOutButton").addEventListener("click", async function () {
+      try {
+        const { error } = await window.supabaseClient.from("withdrawals").insert([{
+          user_id: currentUser.id,
+          campaign_id: campaignId,
+          amount,
+          bank_name: bankName,
+          account_number: accountNumber,
+          account_name: accountName,
+          status: "pending"
+        }]);
 
-  const button = document.getElementById("signOutButton");
+        if (error) throw error;
 
-  button.disabled = true;
-  button.textContent = "Signing out...";
+        statusEl.style.color = "#15803d";
+        statusEl.textContent = "Withdrawal request submitted! Our payout team will process your transfer shortly.";
+        e.target.reset();
+      } catch (err) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.textContent = "Failed to submit withdrawal: " + err.message;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Withdrawal Request";
+      }
+    });
 
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    console.error("Sign out error:", error);
-    alert("Unable to sign out right now.");
-
-    button.disabled = false;
-    button.textContent = "Sign out";
-    return;
-  }
-
-  window.location.href = "index.html";
-});
-
-supabase.auth.onAuthStateChange(function (event, session) {
-  console.log("Dashboard auth event:", event);
-
-  if (!session && event !== "INITIAL_SESSION") {
-    window.location.href = "account.html";
-  }
-});
-
-loadAccount();
-</script>
-
+    document.addEventListener("DOMContentLoaded", loadDashboard);
+  </script>
 </body>
-  </html>
-  
+        </html>
+          
