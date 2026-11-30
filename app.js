@@ -1,385 +1,206 @@
-const seed = [
+const sampleCampaigns = [
   {
-    id: 1,
-    title: "Help provide school supplies for local children",
-    category: "Education",
-    raised: 7200,
-    goal: 10000,
-    donors: 84,
-    image:
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
-    story:
-      "We are raising funds to provide essential school supplies and learning materials to children in our community. Every contribution helps give a child the tools they need to learn."
-  },
-  {
-    id: 2,
-    title: "Emergency support for a family rebuilding",
-    category: "Emergency",
-    raised: 4850,
-    goal: 8000,
-    donors: 61,
-    image:
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
-    story:
-      "After an unexpected emergency, this family needs help covering immediate living expenses while they get back on their feet. Thank you for helping them through this difficult period."
-  },
-  {
-    id: 3,
-    title: "Community project to improve our neighborhood",
+    id: "1",
+    title: "Clean Water Borehole for Ikorodu Community",
     category: "Community",
-    raised: 3150,
-    goal: 5000,
-    donors: 43,
-    image:
-      "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
-    story:
-      "Our community is coming together to improve a shared space and create a safer, more welcoming environment for everyone. Your support can help us reach the finish line."
+    organizer: "Amina Yusuf",
+    goal: 1500000,
+    raised: 980000,
+    donors_count: 64,
+    image_url: "https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?auto=format&fit=crop&w=900&q=80",
+    description: "Help us drill and install a solar-powered clean water borehole serving over 1,200 residents in Ikorodu."
+  },
+  {
+    id: "2",
+    title: "Emergency Heart Surgery for Little Chinedu",
+    category: "Medical",
+    organizer: "Ngozi Okafor",
+    goal: 3000000,
+    raised: 2150000,
+    donors_count: 142,
+    image_url: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80",
+    description: "Support 6-year-old Chinedu's urgent corrective heart procedure and post-operative recovery."
+  },
+  {
+    id: "3",
+    title: "Tech Laptops & Coding Bootcamp for Secondary Students",
+    category: "Education",
+    organizer: "Tunde Adeyemi",
+    goal: 2000000,
+    raised: 1240000,
+    donors_count: 89,
+    image_url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
+    description: "Equipping 40 public secondary school students with refurbished laptops and 12 weeks of web development training."
   }
 ];
 
-let campaigns =
-  JSON.parse(localStorage.getItem("giveforward_campaigns") || "null") || seed;
-
-function save() {
-  localStorage.setItem("giveforward_campaigns", JSON.stringify(campaigns));
+function formatCurrency(amount) {
+  return "₦" + Number(amount || 0).toLocaleString("en-NG");
 }
 
-function fmt(number) {
-  return "$" + Number(number).toLocaleString("en-US", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2
-  });
-}
-
-function card(c) {
-  const percentage =
-    Math.min(100, (Number(c.raised) / Number(c.goal)) * 100);
-
-  const image = c.image || "";
-
-  return `
-    <article class="card">
-      <a href="campaign.html?id=${encodeURIComponent(c.id)}">
-        <div
-          class="thumb"
-          style="background-image:url('${image}')"
-        >
-          ${image ? "" : `<span>${c.category || "Fundraiser"}</span>`}
-        </div>
-      </a>
-
-      <div class="card-body">
-        <div class="kicker">${c.category || "Fundraiser"}</div>
-
-        <h3>
-          <a href="campaign.html?id=${encodeURIComponent(c.id)}">
-            ${c.title}
-          </a>
-        </h3>
-
-        <div class="bar">
-          <i style="width:${percentage}%"></i>
-        </div>
-
-        <p>
-          <b>${fmt(c.raised)}</b>
-          raised of ${fmt(c.goal)}
-        </p>
-
-        <p class="muted-text">
-          ${c.donors || 0} people have donated
-        </p>
-      </div>
-    </article>
-  `;
-}
-
-function render(list = campaigns) {
-  const element = document.getElementById("campaigns");
-  if (!element) return;
-
-  element.innerHTML =
-    list.length
-      ? list.map(card).join("")
-      : "<p>No fundraisers found.</p>";
-}
-
-function setText(id, text) {
-  const element = document.getElementById(id);
-  if (element) element.textContent = text;
-}
-
-function loadCampaign(id) {
-  const campaign =
-    campaigns.find(c => String(c.id) === String(id));
-
-  if (!campaign) {
-    setText("title", "Fundraiser not found");
-    setText("story", "This fundraiser could not be found.");
+function renderCampaignCards(campaigns, container) {
+  if (!container) return;
+  if (!campaigns || campaigns.length === 0) {
+    container.innerHTML = "<p>No campaigns found in this category.</p>";
     return;
   }
 
-  document.title = campaign.title + " — GiveForward";
-  setText("title", campaign.title);
-  setText("category", campaign.category);
-  setText("story", campaign.story);
-  setText("raised", fmt(campaign.raised));
-  setText("goal", " raised of " + fmt(campaign.goal));
-  setText("donors", (campaign.donors || 0) + " people have donated");
+  container.innerHTML = campaigns.map(c => {
+    const raised = Number(c.raised || 0);
+    const goal = Number(c.goal || 1);
+    const percent = Math.min(100, Math.round((raised / goal) * 100));
+    const img = c.image_url || "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80";
 
-  const percentage =
-    Math.min(
-      100,
-      (Number(campaign.raised) / Number(campaign.goal)) * 100
-    );
-
-  const progress = document.getElementById("progress");
-  if (progress) progress.style.width = percentage + "%";
-
-  if (campaign.image) {
-    const image = document.getElementById("campaign-image");
-    if (image) {
-      image.style.backgroundImage = `url("${campaign.image}")`;
-      image.style.backgroundSize = "cover";
-      image.style.backgroundPosition = "center";
-      image.textContent = "";
-    }
-  }
+    return `
+      <article class="card campaign-card">
+        <img src="${img}" alt="${c.title}" class="card-img" />
+        <div class="card-body">
+          <span class="badge">${c.category || "General"}</span>
+          <h3><a href="campaign.html?id=${encodeURIComponent(c.id)}">${c.title}</a></h3>
+          <p class="card-desc">${(c.description || "").slice(0, 110)}${(c.description || "").length > 110 ? "..." : ""}</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: ${percent}%;"></div>
+          </div>
+          <div class="card-stats">
+            <span><strong>${formatCurrency(raised)}</strong> raised</span>
+            <span>${percent}%</span>
+          </div>
+          <a href="campaign.html?id=${encodeURIComponent(c.id)}" class="btn btn-primary btn-block">Donate Now</a>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
-/* =========================
-   DONATION MODAL
-========================= */
+async function initHomePage() {
+  const grid = document.getElementById("campaigns-grid");
+  if (!grid) return;
 
-let selected = 25;
-
-function openDonate() {
-  const modal = document.getElementById("modal");
-  if (modal) modal.classList.add("open");
-}
-
-function closeDonate() {
-  const modal = document.getElementById("modal");
-  if (modal) modal.classList.remove("open");
-}
-
-function pick(amount) {
-  selected = amount;
-
-  const custom = document.getElementById("custom");
-  if (custom) custom.value = amount;
-}
-
-function share() {
-  navigator.clipboard
-    .writeText(window.location.href)
-    .then(() => alert("Campaign link copied!"))
-    .catch(() => alert("Copy the page URL to share this fundraiser."));
-}
-
-/* =========================
-   PROFILE SIDEBAR
-========================= */
-
-function openProfileSidebar() {
-  const sidebar = document.getElementById("profile-sidebar");
-  const overlay = document.getElementById("sidebar-overlay");
-
-  if (!sidebar || !overlay) return;
-
-  sidebar.classList.add("open");
-  overlay.classList.add("open");
-  sidebar.setAttribute("aria-hidden", "false");
-  document.body.classList.add("sidebar-open");
-}
-
-function closeProfileSidebar() {
-  const sidebar = document.getElementById("profile-sidebar");
-  const overlay = document.getElementById("sidebar-overlay");
-
-  if (!sidebar || !overlay) return;
-
-  sidebar.classList.remove("open");
-  overlay.classList.remove("open");
-  sidebar.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("sidebar-open");
-}
-
-/* =========================
-   AUTH AREA
-========================= */
-
-async function updateAuthArea() {
-  const authArea = document.getElementById("auth-area");
-  if (!authArea || !window.supabase) return;
+  let allCampaigns = [...sampleCampaigns];
 
   try {
-    const {
-      data: { session },
-      error
-    } = await supabase.auth.getSession();
+    if (window.supabaseClient) {
+      const { data, error } = await window.supabaseClient
+        .from("campaigns")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) {
-      console.error("Session check failed:", error);
-      return;
+      if (!error && data && data.length > 0) {
+        allCampaigns = data;
+      }
     }
-
-    if (!session || !session.user) {
-      authArea.innerHTML = `
-        <a href="account.html">Sign in</a>
-        <a href="create.html" class="btn">Start a fundraiser</a>
-      `;
-      return;
-    }
-
-    const user = session.user;
-    const email = user.email || "Account";
-    const name =
-      user.user_metadata?.full_name ||
-      email.split("@")[0] ||
-      "Your Account";
-
-    authArea.innerHTML = `
-      <button
-        id="profile-button"
-        class="profile-button"
-        type="button"
-        aria-label="Open profile menu"
-      >
-        <span class="profile-button-avatar">👤</span>
-        <span>Profile</span>
-      </button>
-
-      <a href="create.html" class="btn">Start a fundraiser</a>
-    `;
-
-    const sidebarName = document.getElementById("sidebar-name");
-    const sidebarEmail = document.getElementById("sidebar-email");
-
-    if (sidebarName) sidebarName.textContent = "Welcome, " + name;
-    if (sidebarEmail) sidebarEmail.textContent = email;
-
-    const profileButton =
-      document.getElementById("profile-button");
-
-    if (profileButton) {
-      profileButton.addEventListener("click", openProfileSidebar);
-    }
-
-  } catch (error) {
-    console.error("Authentication check failed:", error);
+  } catch (err) {
+    console.warn("Using sample campaigns:", err);
   }
+
+  renderCampaignCards(allCampaigns, grid);
+
+  const filterButtons = document.querySelectorAll("[data-category]");
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.category;
+      if (!cat || cat === "All") {
+        renderCampaignCards(allCampaigns, grid);
+      } else {
+        const filtered = allCampaigns.filter(c => (c.category || "").toLowerCase() === cat.toLowerCase());
+        renderCampaignCards(filtered, grid);
+      }
+    });
+  });
 }
 
-function setupSidebar() {
-  const closeButton = document.getElementById("close-sidebar");
-  const overlay = document.getElementById("sidebar-overlay");
-  const signoutButton = document.getElementById("sidebar-signout");
+async function initCreatePage() {
+  const form = document.getElementById("create-campaign-form");
+  if (!form) return;
 
-  if (closeButton) {
-    closeButton.addEventListener("click", closeProfileSidebar);
-  }
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Publishing...";
+    }
 
-  if (overlay) {
-    overlay.addEventListener("click", closeProfileSidebar);
-  }
+    try {
+      if (!window.supabaseClient) {
+        throw new Error("Supabase client is not initialized.");
+      }
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeProfileSidebar();
-  });
-
-  if (signoutButton && window.supabase) {
-    signoutButton.addEventListener("click", async function () {
-      signoutButton.disabled = true;
-      signoutButton.textContent = "Signing out...";
-
-      const { error } = await supabase.auth.signOut();
-
-      if (error) {
-        console.error("Sign out error:", error);
-        alert("Unable to sign out right now.");
-
-        signoutButton.disabled = false;
-        signoutButton.innerHTML = "<span>↪</span> Sign out";
+      const { data: authData } = await window.supabaseClient.auth.getUser();
+      const user = authData?.user;
+      if (!user) {
+        alert("Please sign in to your GiveFarward account before creating a campaign.");
+        window.location.href = "account.html";
         return;
       }
 
-      closeProfileSidebar();
-      window.location.href = "index.html";
-    });
-  }
-}
+      const title = document.getElementById("title").value.trim();
+      const category = document.getElementById("category").value;
+      const goal = Number(document.getElementById("goal").value);
+      const description = document.getElementById("description").value.trim();
+      const imageInput = document.getElementById("image");
 
-function watchAuthState() {
-  if (!window.supabase || !supabase.auth) return;
+      let imageUrl = "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=900&q=80";
 
-  supabase.auth.onAuthStateChange(() => {
-    updateAuthArea();
+      if (imageInput && imageInput.files && imageInput.files[0]) {
+        const file = imageInput.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error("Cover image must be under 5MB.");
+        }
+
+        const ext = file.name.split(".").pop();
+        const filePath = `${user.id}/${Date.now()}.${ext}`;
+
+        const { error: uploadError } = await window.supabaseClient.storage
+          .from("campaign-images")
+          .upload(filePath, file, { upsert: true });
+
+        if (uploadError) {
+          throw new Error(`Image upload failed (${uploadError.message}). Ensure the 'campaign-images' public bucket exists in Supabase Storage.`);
+        }
+
+        const { data: publicUrlData } = window.supabaseClient.storage
+          .from("campaign-images")
+          .getPublicUrl(filePath);
+
+        if (publicUrlData?.publicUrl) {
+          imageUrl = publicUrlData.publicUrl;
+        }
+      }
+
+      const { data: inserted, error: insertError } = await window.supabaseClient
+        .from("campaigns")
+        .insert([{
+          user_id: user.id,
+          title,
+          category,
+          goal,
+          raised: 0,
+          donors_count: 0,
+          description,
+          image_url: imageUrl,
+          organizer: user.user_metadata?.full_name || user.email
+        }])
+        .select()
+        .single();
+
+      if (insertError) throw insertError;
+
+      window.location.href = `campaign.html?id=${encodeURIComponent(inserted.id)}`;
+    } catch (err) {
+      alert("Could not create campaign: " + err.message);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Launch Campaign";
+      }
+    }
   });
 }
 
-/* =========================
-   PAGE INITIALIZATION
-========================= */
-
-document.addEventListener("DOMContentLoaded", async function () {
-  render();
-  setupSidebar();
-  await updateAuthArea();
-  watchAuthState();
-
-  const search = document.getElementById("search");
-
-  if (search) {
-    search.addEventListener("input", function () {
-      const query = search.value.toLowerCase();
-
-      render(
-        campaigns.filter(campaign =>
-          (
-            campaign.title +
-            " " +
-            campaign.category +
-            " " +
-            campaign.story
-          )
-            .toLowerCase()
-            .includes(query)
-        )
-      );
-    });
-  }
-
-  const form = document.getElementById("form");
-
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const data = new FormData(form);
-
-      const campaign = {
-        id: Date.now(),
-        title: data.get("title"),
-        category: data.get("category"),
-        raised: 0,
-        goal: Number(data.get("goal")),
-        donors: 0,
-        story: data.get("story"),
-        image: data.get("image")
-      };
-
-      campaigns.unshift(campaign);
-      save();
-
-      window.location.href =
-        "campaign.html?id=" + encodeURIComponent(campaign.id);
-    });
-  }
-
-  const id =
-    new URLSearchParams(window.location.search).get("id");
-
-  if (id) loadCampaign(id);
+document.addEventListener("DOMContentLoaded", () => {
+  initHomePage();
+  initCreatePage();
 });
     
