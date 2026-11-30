@@ -14,6 +14,10 @@ body {
   line-height: 1.55;
 }
 
+body.sidebar-open {
+  overflow: hidden;
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -26,15 +30,17 @@ textarea {
   font: inherit;
 }
 
+img {
+  max-width: 100%;
+}
+
 .container {
   width: min(1120px, 92%);
   margin: auto;
 }
 
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 header {
   height: 72px;
@@ -75,9 +81,7 @@ header {
 }
 
 
-/* =========================
-   BUTTONS
-========================= */
+/* BUTTONS */
 
 .btn {
   display: inline-block;
@@ -106,10 +110,23 @@ header {
   font-size: 16px;
 }
 
+.outline {
+  display: inline-block;
+  background: #fff;
+  color: #159447 !important;
+  border: 1px solid #159447;
+  border-radius: 7px;
+  padding: 11px 18px;
+  font-weight: 750;
+  cursor: pointer;
+}
 
-/* =========================
-   PROFILE BUTTON
-========================= */
+.outline:hover {
+  background: #f1f8f3;
+}
+
+
+/* PROFILE BUTTON */
 
 .profile-button {
   display: inline-flex;
@@ -141,21 +158,16 @@ header {
 }
 
 
-/* =========================
-   PROFILE SIDEBAR
-========================= */
+/* PROFILE SIDEBAR */
 
 .sidebar-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.42);
   z-index: 80;
-
   opacity: 0;
   visibility: hidden;
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease;
+  transition: opacity .25s ease, visibility .25s ease;
 }
 
 .sidebar-overlay.open {
@@ -176,10 +188,10 @@ header {
   display: flex;
   flex-direction: column;
 
-  box-shadow: -12px 0 35px rgba(0, 0, 0, 0.12);
+  box-shadow: -12px 0 35px rgba(0,0,0,.12);
 
   transform: translateX(100%);
-  transition: transform 0.28s ease;
+  transition: transform .28s ease;
 }
 
 .profile-sidebar.open {
@@ -190,19 +202,14 @@ header {
   position: absolute;
   top: 16px;
   right: 17px;
-
   width: 38px;
   height: 38px;
-
   border: 0;
   border-radius: 50%;
-
   background: #f3f5f4;
   color: #555;
-
   font-size: 27px;
   line-height: 1;
-
   cursor: pointer;
 }
 
@@ -218,14 +225,11 @@ header {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #e2f2e8;
   font-size: 28px;
-
   margin-bottom: 15px;
 }
 
@@ -255,16 +259,11 @@ header {
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding: 13px 14px;
   border-radius: 8px;
-
   font-weight: 650;
   color: #333;
-
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
+  transition: background .15s ease, color .15s ease;
 }
 
 .sidebar-menu a span {
@@ -289,18 +288,13 @@ header {
   display: flex;
   align-items: center;
   gap: 13px;
-
   padding: 13px 14px;
-
   border: 0;
   border-radius: 8px;
-
   background: transparent;
   color: #b42318;
-
   font-weight: 700;
   text-align: left;
-
   cursor: pointer;
 }
 
@@ -314,9 +308,7 @@ header {
 }
 
 
-/* =========================
-   HERO
-========================= */
+/* HERO */
 
 .hero {
   background: #f5faf7;
@@ -325,7 +317,7 @@ header {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.05fr .95fr;
   gap: 70px;
   align-items: center;
 }
@@ -334,7 +326,7 @@ header {
 .kicker {
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.09em;
+  letter-spacing: .09em;
   text-transform: uppercase;
   color: #159447;
 }
@@ -385,23 +377,18 @@ header {
 }
 
 .hero-photo {
-  height: 410px;
+  height: 430px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #d9eee1, #b4d7c1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  font-size: 30px;
-  font-weight: 800;
-  color: #27583c;
+  overflow: hidden;
+  background: #d9eee1;
+  box-shadow: 0 18px 45px rgba(28,70,45,.12);
 }
 
-.hero-photo small {
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
-  font-size: 17px;
-  font-weight: 500;
-  margin-top: 5px;
 }
 
 .floating-card {
@@ -420,15 +407,19 @@ header {
   display: block;
 }
 
-.floating-card span {
+.floating-card span,
+.floating-card small {
   font-size: 13px;
   color: #777;
 }
 
+.floating-card small {
+  display: block;
+  margin-top: 8px;
+}
 
-/* =========================
-   PROGRESS BAR
-========================= */
+
+/* PROGRESS */
 
 .bar {
   height: 8px;
@@ -446,9 +437,7 @@ header {
 }
 
 
-/* =========================
-   SECTIONS
-========================= */
+/* SECTIONS */
 
 .section {
   padding: 75px 0;
@@ -476,10 +465,48 @@ header {
   font: inherit;
 }
 
+.section-lead {
+  color: #777;
+  margin: 5px 0 0;
+  max-width: 650px;
+}
 
-/* =========================
-   CAMPAIGN GRID
-========================= */
+.center-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+/* INTRO */
+
+.intro-section {
+  background: #fff;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.intro-grid h2 {
+  font-size: 37px;
+  line-height: 1.15;
+  margin: 8px 0;
+}
+
+.intro-copy {
+  font-size: 17px;
+  color: #666;
+}
+
+.intro-copy p:first-child {
+  margin-top: 0;
+}
+
+
+/* CAMPAIGN GRID */
 
 .grid {
   display: grid;
@@ -492,7 +519,7 @@ header {
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
-  transition: 0.2s;
+  transition: .2s;
 }
 
 .card:hover {
@@ -505,7 +532,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #e3f2e8, #c8e4d1);
+  background-size: cover !important;
+  background-position: center !important;
   font-weight: 800;
   color: #3c674c;
 }
@@ -529,9 +557,44 @@ header {
 }
 
 
-/* =========================
-   HOW IT WORKS
-========================= */
+/* FEATURE */
+
+.feature-section {
+  padding: 30px 0 80px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.feature-image {
+  height: 410px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-copy h2 {
+  font-size: 38px;
+  line-height: 1.12;
+  margin: 8px 0 20px;
+}
+
+.feature-copy p {
+  color: #666;
+  font-size: 17px;
+}
+
+
+/* HOW */
 
 .muted-bg {
   background: #f7faf8;
@@ -569,9 +632,87 @@ header {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* VALUES */
+
+.values-section {
+  padding-top: 75px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 38px;
+}
+
+.value-card {
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.value-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.value-card div {
+  padding: 20px;
+}
+
+.value-card h3 {
+  margin: 0 0 7px;
+}
+
+.value-card p {
+  color: #777;
+  margin-bottom: 0;
+}
+
+
+/* FINAL CTA */
+
+.final-cta {
+  background: #159447;
+  color: #fff;
+  padding: 52px 0;
+}
+
+.final-cta .kicker {
+  color: #dff5e7;
+}
+
+.final-cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.final-cta h2 {
+  margin: 7px 0;
+  font-size: 34px;
+}
+
+.final-cta p {
+  margin: 0;
+  color: #e8f7ed;
+}
+
+.final-cta .btn {
+  background: #fff;
+  color: #159447 !important;
+}
+
+.final-cta .btn:hover {
+  background: #f1f8f3;
+}
+
+
+/* FOOTER */
 
 .foot {
   padding: 30px 0;
@@ -585,9 +726,7 @@ header {
 }
 
 
-/* =========================
-   CAMPAIGN PAGE
-========================= */
+/* CAMPAIGN PAGE */
 
 .campaign-wrap,
 .create {
@@ -596,14 +735,14 @@ header {
 
 .campaign-layout {
   display: grid;
-  grid-template-columns: 1.5fr 0.7fr;
+  grid-template-columns: 1.5fr .7fr;
   gap: 42px;
 }
 
 .campaign-image {
   height: 390px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #d9eee1, #b4d7c1);
+  background: linear-gradient(135deg,#d9eee1,#b4d7c1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -611,6 +750,8 @@ header {
   font-size: 25px;
   color: #27583c;
   margin-bottom: 27px;
+  background-size: cover;
+  background-position: center;
 }
 
 .campaign-layout h1 {
@@ -643,10 +784,27 @@ header {
   color: #777;
 }
 
+.campaign-support-note {
+  margin-top: 35px;
+  padding: 24px;
+  background: #f7faf8;
+  border-radius: 12px;
+}
 
-/* =========================
-   FORMS
-========================= */
+.campaign-support-note p {
+  margin-bottom: 0;
+  color: #666;
+}
+
+.note {
+  font-size: 12px;
+  color: #777;
+  margin-top: 18px;
+  text-align: center;
+}
+
+
+/* FORMS */
 
 .narrow {
   max-width: 700px;
@@ -683,9 +841,7 @@ header {
 }
 
 
-/* =========================
-   MODAL
-========================= */
+/* MODAL */
 
 .modal {
   display: none;
@@ -743,16 +899,64 @@ header {
   font: inherit;
 }
 
-.tiny {
-  font-size: 11px;
-  color: #888;
+
+/* SUCCESS MODAL */
+
+.success-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.62);
+  z-index: 110;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.success-modal.open {
+  display: flex;
+}
+
+.success-card {
+  width: min(500px,100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 34px;
   text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  background: #e2f2e8;
+  color: #159447;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.success-card h2 {
+  margin: 0 0 15px;
+}
+
+.success-card p {
+  color: #666;
+}
+
+.success-final {
+  font-weight: 750;
+  color: #159447 !important;
 }
 
 
-/* =========================
-   ACCOUNT PAGE
-========================= */
+/* ACCOUNT */
 
 .account-page {
   padding: 65px 0;
@@ -760,7 +964,7 @@ header {
 
 .account-grid {
   display: grid;
-  grid-template-columns: 1fr 0.8fr;
+  grid-template-columns: 1fr .8fr;
   gap: 60px;
   align-items: center;
 }
@@ -807,9 +1011,7 @@ header {
 }
 
 
-/* =========================
-   DASHBOARD
-========================= */
+/* DASHBOARD */
 
 .dashboard-page {
   padding: 55px 0 80px;
@@ -887,9 +1089,7 @@ header {
 }
 
 
-/* =========================
-   MOBILE
-========================= */
+/* MOBILE */
 
 @media (max-width: 800px) {
 
@@ -927,7 +1127,9 @@ header {
 
   .hero-inner,
   .campaign-layout,
-  .account-grid {
+  .account-grid,
+  .intro-grid,
+  .feature-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
@@ -946,7 +1148,8 @@ header {
 
   .grid,
   .steps,
-  .dashboard-grid {
+  .dashboard-grid,
+  .values-grid {
     grid-template-columns: 1fr;
   }
 
@@ -994,4 +1197,19 @@ header {
     flex-direction: column;
     gap: 5px;
   }
+
+  .intro-grid h2,
+  .feature-copy h2 {
+    font-size: 31px;
   }
+
+  .final-cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .final-cta .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
