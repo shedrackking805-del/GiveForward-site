@@ -1,224 +1,594 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Account — GiveFarward</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://jsdelivr.net"></script>
-</head>
-<body>
-  <nav class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">Give<span>Farward</span></a>
-      <div class="nav-links">
-        <a href="index.html">Explore</a>
-        <a href="create.html">Start a Campaign</a>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="account.html" class="btn btn-outline active">Account</a>
-      </div>
-    </div>
-  </nav>
+const seed = [
+{
+id: 1,
+title: "Help provide school supplies for local children",
+category: "Education",
+raised: 7200,
+goal: 10000,
+donors: 84,
+image:
+"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
+story:
+"We are raising funds to provide essential school supplies and learning materials to children in our community. Every contribution helps give a child the tools they need to learn."
+},
 
-  <section class="auth-section" style="padding: 4rem 1rem; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
-    <div class="container" style="max-width: 440px; width: 100%;">
-      <div class="card auth-card" style="padding: 2rem;">
-        <div style="text-align: center; margin-bottom: 1.5rem;">
-          <h2>Welcome to GiveFarward</h2>
-          <p style="color: #64748b; font-size: 0.92rem; margin-top: 0.35rem;">Sign in to your account or create a new one to start fundraising worldwide.</p>
-        </div>
+{
+id: 2,
+title: "Emergency support for a family rebuilding",
+category: "Emergency",
+raised: 4850,
+goal: 8000,
+donors: 61,
+image:
+"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
+story:
+"After an unexpected emergency, this family needs help covering immediate living expenses while they get back on their feet. Thank you for helping them through this difficult period."
+},
 
-        <div id="logged-in-panel" style="display: none; text-align: center;">
-          <p style="margin-bottom: 1rem;">Signed in as <strong id="logged-in-email"></strong></p>
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <a href="dashboard.html" class="btn btn-primary" style="width: 100%; text-align: center;">Go to Dashboard</a>
-            <button type="button" id="logout-btn" class="btn btn-outline" style="width: 100%;">Sign Out</button>
-          </div>
-        </div>
+{
+id: 3,
+title: "Community project to improve our neighborhood",
+category: "Community",
+raised: 3150,
+goal: 5000,
+donors: 43,
+image:
+"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80",
+story:
+"Our community is coming together to improve a shared space and create a safer, more welcoming environment for everyone. Your support can help us reach the finish line."
+}
+];
 
-        <div id="auth-forms-panel">
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <button type="button" id="show-login-btn" class="btn btn-primary" style="width: 100%;">Sign In</button>
-            <button type="button" id="show-signup-btn" class="btn btn-outline" style="width: 100%;">Create Account</button>
-          </div>
+let campaigns =
+JSON.parse(
+localStorage.getItem("giveforward_campaigns") || "null"
+) || seed;
 
-          <form id="login-form">
-            <div class="form-group" style="margin-bottom: 1rem;">
-              <label for="login-email" style="display: block; margin-bottom: 0.35rem; font-weight: 600;">Email Address</label>
-              <input type="email" id="login-email" required placeholder="you@example.com" autocomplete="email" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-            </div>
+/* =========================
+CAMPAIGNS
+========================= */
 
-            <div class="form-group" style="margin-bottom: 1rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                <label for="login-password" style="font-weight: 600;">Password</label>
-                <button type="button" id="forgot-password-btn" style="background: none; border: none; color: #16a34a; font-size: 0.85rem; cursor: pointer; padding: 0;">Forgot password?</button>
-              </div>
-              <input type="password" id="login-password" required placeholder="Enter your password" autocomplete="current-password" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-            </div>
+function save() {
+localStorage.setItem(
+"giveforward_campaigns",
+JSON.stringify(campaigns)
+);
+}
 
-            <p id="login-message" style="font-size: 0.9rem; margin-bottom: 1rem;"></p>
+function fmt(number) {
+return "$" +
+Number(number).toLocaleString("en-US");
+}
 
-            <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%;">Sign In</button>
-          </form>
+function card(c) {
 
-          <form id="signup-form" style="display: none;">
-            <div class="form-group" style="margin-bottom: 1rem;">
-              <label for="signup-name" style="display: block; margin-bottom: 0.35rem; font-weight: 600;">Full Name</label>
-              <input type="text" id="signup-name" required placeholder="Your full name" autocomplete="name" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-            </div>
+const percentage =
+Math.min(
+100,
+(Number(c.raised) / Number(c.goal)) * 100
+);
 
-            <div class="form-group" style="margin-bottom: 1rem;">
-              <label for="signup-email" style="display: block; margin-bottom: 0.35rem; font-weight: 600;">Email Address</label>
-              <input type="email" id="signup-email" required placeholder="you@example.com" autocomplete="email" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-            </div>
+const image = c.image || "";
 
-            <div class="form-group" style="margin-bottom: 1rem;">
-              <label for="signup-password" style="display: block; margin-bottom: 0.35rem; font-weight: 600;">Password</label>
-              <input type="password" id="signup-password" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" style="width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-            </div>
+return `
+<article class="card">
 
-            <p id="signup-message" style="font-size: 0.9rem; margin-bottom: 1rem;"></p>
+<a href="campaign.html?id=${encodeURIComponent(c.id)}">  
 
-            <button type="submit" id="signup-submit-btn" class="btn btn-primary" style="width: 100%;">Create Account</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div  
+      class="thumb"  
+      style="  
+        background-image:url('${image}');  
+        background-size:cover;  
+        background-position:center;  
+        min-height:220px;  
+        display:flex;  
+        align-items:flex-end;  
+        padding:18px;  
+      "  
+    >  
+      ${  
+        image  
+          ? ""  
+          : `<span>${c.category || "Fundraiser"}</span>`  
+      }  
+    </div>  
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 GiveFarward. Empowering communities worldwide.</p>
-    </div>
-  </footer>
+  </a>  
 
-  <script src="supabase.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const params = new URLSearchParams(window.location.search);
-      const redirectTo = params.get("redirect") || "dashboard.html";
+  <div class="card-body">  
 
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        document.getElementById("auth-forms-panel").style.display = "none";
-        document.getElementById("logged-in-panel").style.display = "block";
-        document.getElementById("logged-in-email").textContent = session.user.email;
-      }
+    <div class="kicker">  
+      ${c.category || "Fundraiser"}  
+    </div>  
 
-      document.getElementById("logout-btn").addEventListener("click", async () => {
-        await supabase.auth.signOut();
-        window.location.reload();
-      });
+    <h3>  
+      <a href="campaign.html?id=${encodeURIComponent(c.id)}">  
+        ${c.title}  
+      </a>  
+    </h3>  
 
-      const showLoginBtn = document.getElementById("show-login-btn");
-      const showSignupBtn = document.getElementById("show-signup-btn");
-      const loginForm = document.getElementById("login-form");
-      const signupForm = document.getElementById("signup-form");
+    <div class="bar">  
+      <i style="width:${percentage}%"></i>  
+    </div>  
 
-      showLoginBtn.addEventListener("click", () => {
-        showLoginBtn.className = "btn btn-primary";
-        showSignupBtn.className = "btn btn-outline";
-        loginForm.style.display = "block";
-        signupForm.style.display = "none";
-      });
+    <p>  
+      <b>${fmt(c.raised)}</b>  
+      raised of ${fmt(c.goal)}  
+    </p>  
 
-      showSignupBtn.addEventListener("click", () => {
-        showSignupBtn.className = "btn btn-primary";
-        showLoginBtn.className = "btn btn-outline";
-        signupForm.style.display = "block";
-        loginForm.style.display = "none";
-      });
+    <p class="muted-text">  
+      ${c.donors || 0} people have donated  
+    </p>  
 
-      loginForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById("login-message");
-        const btn = document.getElementById("login-submit-btn");
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
+  </div>  
 
-        btn.disabled = true;
-        btn.textContent = "Signing in...";
-        msg.textContent = "";
+</article>
 
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+`;
+}
 
-        btn.disabled = false;
-        btn.textContent = "Sign In";
+function render(list = campaigns) {
 
-        if (error) {
-          msg.style.color = "#dc2626";
-          msg.textContent = error.message;
-          return;
-        }
+const element =
+document.getElementById("campaigns");
 
-        if (data?.session) {
-          msg.style.color = "#16a34a";
-          msg.textContent = "Success! Redirecting...";
-          window.location.href = redirectTo;
-        }
-      });
+if (!element) return;
 
-      signupForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById("signup-message");
-        const btn = document.getElementById("signup-submit-btn");
-        const fullName = document.getElementById("signup-name").value.trim();
-        const email = document.getElementById("signup-email").value.trim();
-        const password = document.getElementById("signup-password").value;
+element.innerHTML =
+list.length
+? list.map(card).join("")
+: "<p>No fundraisers found.</p>";
+}
 
-        btn.disabled = true;
-        btn.textContent = "Creating account...";
-        msg.textContent = "";
+function setText(id, text) {
 
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: { full_name: fullName }
-          }
-        });
+const element =
+document.getElementById(id);
 
-        btn.disabled = false;
-        btn.textContent = "Create Account";
+if (element) {
+element.textContent = text;
+}
+}
 
-        if (error) {
-          msg.style.color = "#dc2626";
-          msg.textContent = error.message;
-          return;
-        }
+/* =========================
+CAMPAIGN PAGE
+========================= */
 
-        if (data?.session) {
-          msg.style.color = "#16a34a";
-          msg.textContent = "Account created! Redirecting...";
-          window.location.href = redirectTo;
-        } else {
-          msg.style.color = "#16a34a";
-          msg.textContent = "Account created! Please check your email inbox to confirm your address before signing in.";
-        }
-      });
+function loadCampaign(id) {
 
-      document.getElementById("forgot-password-btn").addEventListener("click", async () => {
-        const msg = document.getElementById("login-message");
-        const email = document.getElementById("login-email").value.trim();
+const campaign =
+campaigns.find(
+c =>
+String(c.id) === String(id)
+);
 
-        if (!email) {
-          msg.style.color = "#dc2626";
-          msg.textContent = "Please enter your email address first.";
-          return;
-        }
+if (!campaign) {
 
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin + "/account.html"
-        });
+setText(  
+  "title",  
+  "Fundraiser not found"  
+);  
 
-        if (error) {
-          msg.style.color = "#dc2626";
-          msg.textContent = error.message;
-        } else {
-          msg.style.color = "#16a34a";
-          msg.textContent = "Password reset link sent to your email.";
-        }
-      });
-    });
-              </script>
-  
+setText(  
+  "story",  
+  "This fundraiser could not be found."  
+);  
+
+return;
+
+}
+
+document.title =
+campaign.title +
+" — GiveForward";
+
+setText(
+"title",
+campaign.title
+);
+
+setText(
+"category",
+campaign.category
+);
+
+setText(
+"story",
+campaign.story
+);
+
+setText(
+"raised",
+fmt(campaign.raised)
+);
+
+setText(
+"goal",
+" raised of " +
+fmt(campaign.goal)
+);
+
+setText(
+"donors",
+(campaign.donors || 0) +
+" people have donated"
+);
+
+const percentage =
+Math.min(
+100,
+(Number(campaign.raised) /
+Number(campaign.goal)) *
+100
+);
+
+const progress =
+document.getElementById("progress");
+
+if (progress) {
+progress.style.width =
+percentage + "%";
+}
+
+if (campaign.image) {
+
+const image =  
+  document.getElementById(  
+    "campaign-image"  
+  );  
+
+if (image) {  
+
+  image.style.backgroundImage =  
+    `url("${campaign.image}")`;  
+
+  image.style.backgroundSize =  
+    "cover";  
+
+  image.style.backgroundPosition =  
+    "center";  
+
+  image.textContent = "";  
+}
+
+}
+}
+
+/* =========================
+DONATION
+========================= */
+
+let selected = 25;
+
+function openDonate() {
+
+const modal =
+document.getElementById("modal");
+
+if (modal) {
+modal.classList.add("open");
+}
+}
+
+function closeDonate() {
+
+const modal =
+document.getElementById("modal");
+
+if (modal) {
+modal.classList.remove("open");
+}
+}
+
+function pick(amount) {
+
+selected = amount;
+
+const custom =
+document.getElementById("custom");
+
+if (custom) {
+custom.value = amount;
+}
+}
+
+function share() {
+
+navigator.clipboard
+.writeText(window.location.href)
+.then(() => {
+
+alert("Campaign link copied!");  
+
+})  
+.catch(() => {  
+
+  alert(  
+    "Copy the page URL to share this fundraiser."  
+  );  
+
+});
+
+}
+
+/* =========================
+AUTHENTICATION
+========================= */
+
+async function updateAuthArea() {
+
+const authArea =
+document.getElementById("auth-area");
+
+if (!authArea) return;
+
+try {
+
+const {  
+  data: {  
+    session  
+  },  
+  error  
+} =  
+  await supabase.auth.getSession();  
+
+if (error) {  
+  console.error(  
+    "Session check failed:",  
+    error  
+  );  
+  return;  
+}  
+
+
+/* USER IS NOT LOGGED IN */  
+
+if (!session || !session.user) {  
+
+  authArea.innerHTML = `  
+    <a href="account.html">  
+      Sign in  
+    </a>  
+
+    <a href="create.html" class="btn">  
+      Start a fundraiser  
+    </a>  
+  `;  
+
+  return;  
+}  
+
+
+/* USER IS LOGGED IN */  
+
+const user =  
+  session.user;  
+
+const email =  
+  user.email || "Account";  
+
+
+authArea.innerHTML = `  
+  <a href="account.html" class="account-link">  
+    ${email}  
+  </a>  
+
+  <button  
+    id="signout-btn"  
+    class="btn"  
+    type="button"  
+  >  
+    Sign out  
+  </button>  
+`;  
+
+
+const signout =  
+  document.getElementById(  
+    "signout-btn"  
+  );  
+
+
+if (signout) {  
+
+  signout.addEventListener(  
+    "click",  
+    async () => {  
+
+      signout.disabled = true;  
+      signout.textContent = "Signing out...";  
+
+      const {  
+        error  
+      } =  
+        await supabase.auth.signOut();  
+
+      if (error) {  
+
+        console.error(  
+          "Sign out error:",  
+          error  
+        );  
+
+        alert(  
+          "Unable to sign out right now."  
+        );  
+
+        signout.disabled = false;  
+        signout.textContent = "Sign out";  
+
+        return;  
+      }  
+
+      window.location.href =  
+        "index.html";  
+    }  
+  );  
+}
+
+} catch (error) {
+
+console.error(  
+  "Authentication check failed:",  
+  error  
+);
+
+}
+}
+
+/* =========================
+WATCH AUTH STATE
+========================= */
+
+function watchAuthState() {
+
+if (
+!window.supabase ||
+!supabase.auth
+) {
+return;
+}
+
+supabase.auth.onAuthStateChange(
+async (event, session) => {
+
+console.log(  
+    "Auth event:",  
+    event  
+  );  
+
+  await updateAuthArea();  
+
+}
+
+);
+}
+
+/* =========================
+PAGE INITIALIZATION
+========================= */
+
+document.addEventListener(
+"DOMContentLoaded",
+async () => {
+
+render();  
+
+
+/* Check existing session */  
+await updateAuthArea();  
+
+
+/* Keep navigation synchronized */  
+watchAuthState();  
+
+
+/* SEARCH */  
+
+const search =  
+  document.getElementById("search");  
+
+if (search) {  
+
+  search.addEventListener(  
+    "input",  
+    () => {  
+
+      const query =  
+        search.value  
+          .toLowerCase();  
+
+      render(  
+        campaigns.filter(  
+          campaign =>  
+            (  
+              campaign.title +  
+              " " +  
+              campaign.category +  
+              " " +  
+              campaign.story  
+            )  
+              .toLowerCase()  
+              .includes(query)  
+        )  
+      );  
+
+    }  
+  );  
+}  
+
+
+/* CREATE CAMPAIGN */  
+
+const form =  
+  document.getElementById("form");  
+
+if (form) {  
+
+  form.addEventListener(  
+    "submit",  
+    event => {  
+
+      event.preventDefault();  
+
+      const data =  
+        new FormData(form);  
+
+      const campaign = {  
+
+        id: Date.now(),  
+
+        title:  
+          data.get("title"),  
+
+        category:  
+          data.get("category"),  
+
+        raised: 0,  
+
+        goal:  
+          Number(  
+            data.get("goal")  
+          ),  
+
+        donors: 0,  
+
+        story:  
+          data.get("story"),  
+
+        image:  
+          data.get("image")  
+
+      };  
+
+      campaigns.unshift(  
+        campaign  
+      );  
+
+      save();  
+
+      window.location.href =  
+        "campaign.html?id=" +  
+        encodeURIComponent(  
+          campaign.id  
+        );  
+
+    }  
+  );  
+}  
+
+
+/* CAMPAIGN ID */  
+
+const id =  
+  new URLSearchParams(  
+    window.location.search  
+  ).get("id");  
+
+if (id) {  
+  loadCampaign(id);  
+}
+
+}
+);
