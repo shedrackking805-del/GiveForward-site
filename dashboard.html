@@ -1,230 +1,122 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — GiveFarward</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://jsdelivr.net"></script>
-</head>
-<body>
-  <nav class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">Give<span>Farward</span></a>
-      <div class="nav-links">
-        <a href="index.html">Explore</a>
-        <a href="create.html">Start a Campaign</a>
-        <a href="dashboard.html" class="active">Dashboard</a>
-        <button id="logout-btn" class="btn btn-outline">Sign Out</button>
-      </div>
-    </div>
-  </nav>
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+  <title>My Account - GiveForward</title>  
+  <link rel="stylesheet" href="style.css">  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  
+</head>  <body>  <header>  
+  <div class="container nav">  
+    <a href="index.html" class="brand">  
+      <span>♥</span> GiveForward  
+    </a>  <nav>  
+  <a href="index.html">Home</a>  
+  <a href="create.html">Start a fundraiser</a>  
+</nav>
 
-  <main class="container" style="padding: 3rem 1rem;">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
-      <div>
-        <h1>My Dashboard</h1>
-        <p id="user-email" style="color: #64748b;"></p>
-      </div>
-      <div style="display: flex; gap: 0.75rem;">
-        <button id="withdraw-btn" class="btn btn-outline">Request Withdrawal</button>
-        <a href="create.html" class="btn btn-primary">+ Start a Campaign</a>
-      </div>
-    </div>
+  </div>  
+</header>  <main class="dashboard-page">  
+  <div class="container">  <section class="dashboard-header">  
+  <div>  
+    <div class="kicker">Your account</div>  
+    <h1 id="welcome">Welcome back</h1>  
+    <p class="muted-text" id="userEmail"></p>  
+  </div>  
 
-    <div class="campaigns-grid" style="margin-bottom: 2rem;">
-      <div class="card" style="padding: 1.5rem;">
-        <p style="color: #64748b;">Total Raised</p>
-        <h2 id="total-raised">$0</h2>
-      </div>
-      <div class="card" style="padding: 1.5rem;">
-        <p style="color: #64748b;">Available Balance</p>
-        <h2 id="available-balance">$0</h2>
-      </div>
-      <div class="card" style="padding: 1.5rem;">
-        <p style="color: #64748b;">My Campaigns</p>
-        <h2 id="campaign-count">0</h2>
-      </div>
-    </div>
+  <button class="btn" id="signOutButton">Sign out</button>  
+</section>  
 
-    <div id="withdraw-form" class="card" style="display: none; padding: 1.5rem; margin-bottom: 2rem;">
-      <h3 style="margin-bottom: 0.5rem;">Request Flutterwave Payout (USD $)</h3>
-      <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1rem;">Enter your bank details below to receive funds via Flutterwave.</p>
-      <form id="payout-request-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
-        <div>
-          <label style="display: block; margin-bottom: 0.3rem; font-weight: 600;">Amount (USD $)</label>
-          <input type="number" id="withdraw-amount" min="10" step="0.01" required placeholder="50" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-        </div>
-        <div>
-          <label style="display: block; margin-bottom: 0.3rem; font-weight: 600;">Country</label>
-          <input type="text" id="withdraw-country" required placeholder="e.g., United States, Nigeria, UK" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-        </div>
-        <div>
-          <label style="display: block; margin-bottom: 0.3rem; font-weight: 600;">Bank Name</label>
-          <input type="text" id="withdraw-bank" required placeholder="Bank name" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-        </div>
-        <div>
-          <label style="display: block; margin-bottom: 0.3rem; font-weight: 600;">Account Number / IBAN</label>
-          <input type="text" id="withdraw-account" required placeholder="Account number or IBAN" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-        </div>
-        <div style="grid-column: 1 / -1;">
-          <label style="display: block; margin-bottom: 0.3rem; font-weight: 600;">Account Holder Name</label>
-          <input type="text" id="withdraw-name" required placeholder="Full name on account" style="width: 100%; padding: 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px;">
-        </div>
-        <div style="grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem;">
-          <button type="submit" class="btn btn-primary">Submit Request</button>
-          <span id="withdraw-msg" style="font-size: 0.9rem;"></span>
-        </div>
-      </form>
-    </div>
+<section class="dashboard-grid">  
 
-    <h2 style="margin-bottom: 1rem;">Your Campaigns</h2>
-    <div id="my-campaigns" class="campaigns-grid">
-      <p>Loading your campaigns...</p>
-    </div>
-  </main>
+  <div class="dashboard-card">  
+    <div class="dashboard-icon">📋</div>  
+    <h2>My Fundraisers</h2>  
+    <p>View and manage the fundraisers you create.</p>  
+    <a href="#" class="btn outline" onclick="comingSoon(event)">  
+      View fundraisers  
+    </a>  
+  </div>  
 
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 GiveFarward. Built to empower communities worldwide.</p>
-    </div>
-  </footer>
+  <div class="dashboard-card">  
+    <div class="dashboard-icon">➕</div>  
+    <h2>Start a Fundraiser</h2>  
+    <p>Create a fundraiser and share your story with others.</p>  
+    <a href="create.html" class="btn">  
+      Create fundraiser  
+    </a>  
+  </div>  
 
-  <script src="supabase.js"></script>
-  <script>
-    let currentUser = null;
-    let availableBalance = 0;
+  <div class="dashboard-card">  
+    <div class="dashboard-icon">💰</div>  
+    <h2>Funds Raised</h2>  
+    <p class="dashboard-number">$0</p>  
+    <span class="tiny">Your total funds raised</span>  
+  </div>  
 
-    function formatUSD(val) {
-      return "$" + Number(val || 0).toLocaleString("en-US");
-    }
+</section>  
 
-    function shareCampaign(id, btn) {
-      const url = `${window.location.origin}/campaign.html?id=${encodeURIComponent(id)}`;
-      navigator.clipboard.writeText(url).then(() => {
-        const old = btn.textContent;
-        btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = old; }, 2000);
-      });
-    }
+<section class="dashboard-info">  
+  <h2>Account information</h2>  
 
-    document.addEventListener("DOMContentLoaded", async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        window.location.href = "account.html?redirect=dashboard.html";
-        return;
-      }
+  <div class="info-row">  
+    <span>Email</span>  
+    <strong id="emailInfo">Loading...</strong>  
+  </div>  
 
-      currentUser = session.user;
-      document.getElementById("user-email").textContent = currentUser.email;
+  <div class="info-row">  
+    <span>Account status</span>  
+    <strong>Verified ✓</strong>  
+  </div>  
+</section>
 
-      document.getElementById("logout-btn").addEventListener("click", async () => {
-        await supabase.auth.signOut();
-        window.location.href = "account.html";
-      });
-
-      document.getElementById("withdraw-btn").addEventListener("click", () => {
-        const box = document.getElementById("withdraw-form");
-        box.style.display = box.style.display === "none" ? "block" : "none";
-      });
-
-      document.getElementById("payout-request-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const msg = document.getElementById("withdraw-msg");
-        const amount = Number(document.getElementById("withdraw-amount").value);
-
-        if (amount > availableBalance) {
-          msg.style.color = "#dc2626";
-          msg.textContent = "Insufficient balance.";
-          return;
-        }
-
-        const { error } = await supabase.from("withdrawals").insert([{
-          user_id: currentUser.id,
-          amount,
-          currency: "USD",
-          country: document.getElementById("withdraw-country").value.trim(),
-          bank_name: document.getElementById("withdraw-bank").value.trim(),
-          account_number: document.getElementById("withdraw-account").value.trim(),
-          account_name: document.getElementById("withdraw-name").value.trim(),
-          status: "pending"
-        }]);
-
-        if (error) {
-          msg.style.color = "#dc2626";
-          msg.textContent = error.message;
-          return;
-        }
-
-        msg.style.color = "#16a34a";
-        msg.textContent = "Withdrawal request submitted!";
-        e.target.reset();
-        await loadUserCampaigns();
-      });
-
-      await loadUserCampaigns();
-    });
-
-    async function loadUserCampaigns() {
-      const container = document.getElementById("my-campaigns");
-      const { data: campaigns, error } = await supabase
-        .from("campaigns")
-        .select("*")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        container.innerHTML = `<p>${error.message}</p>`;
-        return;
-      }
-
-      const { data: withdrawals } = await supabase
-        .from("withdrawals")
-        .select("amount, status")
-        .eq("user_id", currentUser.id)
-        .neq("status", "rejected");
-
-      const totalRaised = (campaigns || []).reduce((sum, c) => sum + Number(c.raised || 0), 0);
-      const totalWithdrawn = (withdrawals || []).reduce((sum, w) => sum + Number(w.amount || 0), 0);
-      availableBalance = Math.max(0, totalRaised - totalWithdrawn);
-
-      document.getElementById("total-raised").textContent = formatUSD(totalRaised);
-      document.getElementById("available-balance").textContent = formatUSD(availableBalance);
-      document.getElementById("campaign-count").textContent = (campaigns || []).length;
-
-      if (!campaigns || campaigns.length === 0) {
-        container.innerHTML = `<div class="card" style="padding: 2rem; text-align: center;"><p>You haven't created any campaigns yet.</p><a href="create.html" class="btn btn-primary" style="margin-top: 1rem;">Create One Now</a></div>`;
-        return;
-      }
-
-      container.innerHTML = campaigns.map((c) => {
-        const raised = Number(c.raised || 0);
-        const goal = Math.max(1, Number(c.goal || 1));
-        const pct = Math.min(100, Math.round((raised / goal) * 100));
-
-        return `
-          <div class="card campaign-card">
-            <img src="${c.image_url || 'https://unsplash.com'}" alt="${c.title}">
-            <div class="campaign-content">
-              <span class="campaign-category">${c.category || 'General'}</span>
-              <h3>${c.title}</h3>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: ${pct}%;"></div>
-              </div>
-              <div class="campaign-stats">
-                <span><strong>${formatUSD(raised)}</strong> raised</span>
-                <span>of ${formatUSD(goal)}</span>
-              </div>
-              <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-                <a href="campaign.html?id=${encodeURIComponent(c.id)}" class="btn btn-outline" style="flex: 1; text-align: center;">View</a>
-                <button type="button" onclick="shareCampaign('${c.id}', this)" class="btn btn-primary" style="flex: 1;">Share</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-  </script>
-</body>
-        </html>
-      
+  </div>  
+</main>  <script src="supabase.js"></script>  <script>  
+  const client = window.supabase.createClient(  
+    SUPABASE_URL,  
+    SUPABASE_PUBLISHABLE_KEY  
+  );  
+  
+  async function loadAccount() {  
+    const {  
+      data: { user },  
+      error  
+    } = await client.auth.getUser();  
+  
+    if (error || !user) {  
+      window.location.href = "account.html";  
+      return;  
+    }  
+  
+    const email = user.email || "";  
+  
+    document.getElementById("userEmail").textContent = email;  
+    document.getElementById("emailInfo").textContent = email;  
+  
+    const name =  
+      user.user_metadata?.full_name ||  
+      email.split("@")[0];  
+  
+    document.getElementById("welcome").textContent =  
+      "Welcome back, " + name;  
+  }  
+  
+  document.getElementById("signOutButton").addEventListener(  
+    "click",  
+    async function () {  
+  
+      const { error } = await client.auth.signOut();  
+  
+      if (!error) {  
+        window.location.href = "index.html";  
+      }  
+    }  
+  );  
+  
+  function comingSoon(event) {  
+    event.preventDefault();  
+    alert("Your fundraiser list will appear here once we connect the fundraiser database.");  
+  }  
+  
+  loadAccount();  
+</script>  </body>  
+             </html>
